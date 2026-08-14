@@ -4,8 +4,8 @@
   "private": true,
   "description": "A daily logbook for management practice - one entry a day, with spaced review",
   "scripts": {
-    "build": "node build.js",
-    "test": "node test/engine.test.js && node test/assets.test.js",
+    "build": "node ../_shared/lib/build.js",
+    "test": "node ../_shared/test/engine.test.js && node ../_shared/test/site.test.js",
     "check": "npm run build && npm test"
   }
 }
