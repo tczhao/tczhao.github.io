@@ -6,6 +6,12 @@
 <title>Flight Dashboard</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.css"
+  integrity="sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK" crossorigin="anonymous" />
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.js"
+  integrity="sha384-nXMl9YiLoSG5KBPTFgvxVuIqQQcqIvo0bFrvoEaGJC6r7IibIzF1S36Zbf/sKBtL" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js"
+  integrity="sha384-tXYNKOHx4T02jMP7YYCtBxPIv1B5gaA5mcVPBzqMp6d7VzWzxJgI2aWF/nJLrQdS" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
@@ -1075,6 +1081,9 @@ const COUNTRY_MAP = {
 //  Theme helpers
 // ============================================================
 function isDark() { return document.documentElement.getAttribute('data-theme') !== 'light'; }
+function getBasemapStyle() {
+  return `https://tiles.openfreemap.org/styles/${isDark() ? 'dark' : 'positron'}`;
+}
 function getChartTextColor() { return isDark() ? '#8b95b0' : '#475569'; }
 function getGridColor() { return isDark() ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.07)'; }
 function getChartBorder() { return isDark() ? 'rgba(26,32,53,0.8)' : 'rgba(255,255,255,0.85)'; }
@@ -1089,14 +1098,11 @@ function applyChartDefaults() {
 
 const chartColors = ['#3b82f6','#06b6d4','#8b5cf6','#ec4899','#f59e0b','#10b981','#f43f5e','#f97316','#6366f1','#14b8a6','#a855f7','#84cc16','#e879f9','#22d3ee'];
 
-const TILE_DARK = 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png';
-const TILE_LIGHT = 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png';
-
 // ============================================================
 //  Dashboard state (mutable, reset on each build)
 // ============================================================
 let leafletMap = null;
-let currentTileLayer = null;
+let basemap = null;
 let allCharts = [];
 let currentRenderHeatmap = null; // stored so theme toggle can re-render
 
@@ -1107,6 +1113,7 @@ function buildDashboard(flights) {
   // ── Tear down previous state ──
   allCharts.forEach(c => c.destroy());
   allCharts = [];
+  basemap = null;
   if (leafletMap) { leafletMap.remove(); leafletMap = null; }
 
   // Re-create the map container (Leaflet needs a fresh one)
@@ -1183,9 +1190,21 @@ function buildDashboard(flights) {
   document.getElementById('dashboard').classList.add('show');
 
   // ── Route Map ──
-  leafletMap = L.map('map', { center: [5, 100], zoom: 3, zoomControl: false, attributionControl: false });
+  leafletMap = L.map('map', { center: [5, 100], zoom: 3, zoomControl: false, maxZoom: 19 });
+  leafletMap.attributionControl.setPrefix(false);
   L.control.zoom({ position: 'topright' }).addTo(leafletMap);
-  currentTileLayer = L.tileLayer(isDark() ? TILE_DARK : TILE_LIGHT, { maxZoom: 19 }).addTo(leafletMap);
+
+  // Keep the flight overlays available in browsers without WebGL.
+  const canvas = document.createElement('canvas');
+  if (L.maplibreGL && (canvas.getContext('webgl2') || canvas.getContext('webgl'))) {
+    basemap = L.maplibreGL({ style: getBasemapStyle(), attributionControl: false })
+      .addTo(leafletMap).getMaplibreMap();
+    leafletMap.attributionControl.addAttribution(
+      '<a href="https://openfreemap.org/">OpenFreeMap</a> ' +
+      '<a href="https://www.openmaptiles.org/">&copy; OpenMapTiles</a> ' +
+      'Data from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+    );
+  }
 
   const routeSet = new Set();
   const routeCount = {};
@@ -1824,11 +1843,7 @@ function toggleTheme() {
   try { localStorage.setItem('flight-dash-theme', newTheme); } catch (_) {}
   document.getElementById('toggleIcon').innerHTML = newTheme === 'light' ? '&#9728;' : '&#127769;';
 
-  // Swap map tiles
-  if (leafletMap && currentTileLayer) {
-    leafletMap.removeLayer(currentTileLayer);
-    currentTileLayer = L.tileLayer(newTheme === 'light' ? TILE_LIGHT : TILE_DARK, { maxZoom: 19 }).addTo(leafletMap);
-  }
+  basemap?.setStyle(getBasemapStyle());
 
   updateChartsForTheme();
 }
