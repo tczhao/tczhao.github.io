@@ -401,6 +401,13 @@
 
   #map { height: 480px; background: var(--bg-secondary); }
 
+  .map-note {
+    padding: 10px 22px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--accent-amber);
+  }
+
   /* Charts Grid */
   .charts-grid {
     display: grid;
@@ -821,6 +828,7 @@ Price(Company), Price, Note</code>
           <span class="badge" id="routeBadge">0 routes</span>
         </div>
         <div id="map"></div>
+        <div class="map-note" id="mapNote" hidden></div>
       </div>
     </div>
 
@@ -972,7 +980,7 @@ const AIRPORTS = {
   JAI:{lat:26.824,lng:75.812,name:'Jaipur'},AMD:{lat:23.077,lng:72.635,name:'Ahmedabad'},
   IXU:{lat:19.863,lng:75.398,name:'Aurangabad'},BEK:{lat:28.422,lng:79.451,name:'Bareilly'},
   GAU:{lat:26.106,lng:91.586,name:'Guwahati'},LKO:{lat:26.761,lng:80.889,name:'Lucknow'},
-  IXC:{lat:30.674,lng:76.789,name:'Chandigarh'},
+  IXC:{lat:30.674,lng:76.789,name:'Chandigarh'},TRV:{lat:8.482,lng:76.920,name:'Thiruvananthapuram'},
   // Southeast Asia
   SIN:{lat:1.350,lng:103.994,name:'Singapore'},KUL:{lat:2.746,lng:101.710,name:'Kuala Lumpur'},
   BKK:{lat:13.681,lng:100.747,name:'Bangkok Suvarnabhumi'},DMK:{lat:13.912,lng:100.607,name:'Bangkok Don Mueang'},
@@ -1058,7 +1066,7 @@ const COUNTRY_MAP = {
     NRT:'Japan',HND:'Japan',KIX:'Japan',ITM:'Japan',CTS:'Japan',FUK:'Japan',NGO:'Japan',OKA:'Japan',
     ICN:'South Korea',GMP:'South Korea',PUS:'South Korea',CJU:'South Korea',
     DEL:'India',BOM:'India',BLR:'India',MAA:'India',CCU:'India',HYD:'India',GOI:'India',
-    COK:'India',JAI:'India',AMD:'India',IXU:'India',BEK:'India',GAU:'India',LKO:'India',IXC:'India',
+    COK:'India',JAI:'India',AMD:'India',IXU:'India',BEK:'India',GAU:'India',LKO:'India',IXC:'India',TRV:'India',
     SIN:'Singapore',KUL:'Malaysia',
     BKK:'Thailand',DMK:'Thailand',SGN:'Vietnam',HAN:'Vietnam',
     MNL:'Philippines',CGK:'Indonesia',DPS:'Indonesia',RGN:'Myanmar',PNH:'Cambodia',REP:'Cambodia',
@@ -1121,7 +1129,7 @@ function buildDashboard(flights) {
   document.getElementById('map').remove();
   const newMap = document.createElement('div');
   newMap.id = 'map';
-  mapParent.appendChild(newMap);
+  mapParent.insertBefore(newMap, document.getElementById('mapNote'));
 
   // Reset canvas elements (Chart.js needs fresh canvases)
   ['chartYear','chartAirline','chartAircraft','chartDuration','chartSpending','chartClass'].forEach(id => {
@@ -1238,6 +1246,11 @@ function buildDashboard(flights) {
     if (f['From(IATA)']) airportVisits[f['From(IATA)']] = (airportVisits[f['From(IATA)']] || 0) + 1;
     if (f['To(IATA)']) airportVisits[f['To(IATA)']] = (airportVisits[f['To(IATA)']] || 0) + 1;
   });
+
+  const unplaced = Object.keys(airportVisits).filter(c => !AIRPORTS[c]).sort();
+  const mapNote = document.getElementById('mapNote');
+  mapNote.hidden = !unplaced.length;
+  mapNote.textContent = `Missing from the map (no coordinates): ${unplaced.join(', ')}`;
 
   Object.entries(AIRPORTS).forEach(([code, info]) => {
     if (!airportVisits[code]) return;
