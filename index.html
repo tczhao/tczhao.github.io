@@ -152,6 +152,79 @@
     justify-content: center;
   }
 
+  /* Laptop article: the newest laptop's underside on a stitched garment
+     label. The zip's two edges keep one angle, so the cloth and the teeth
+     move together; hovering pulls it down. */
+  .row--undressed {
+    --ac: #ff7079;
+    color: #f1f3f4;
+    background: linear-gradient(180deg, #1e2022 0%, #0c0d0e 100%);
+  }
+  .row--undressed .desc { color: #b0b6ba; }
+  .row--undressed .row-title {
+    font-family: 'Archivo', system-ui, sans-serif;
+    font-weight: 650;
+    font-stretch: 112%;
+  }
+  .garment {
+    display: block;
+    padding: 19px;
+    border-radius: 3px;
+    background: #f1f3f4;
+    outline: 2px dashed #e0131f;
+    outline-offset: -8px;
+    box-shadow: 0 16px 34px -18px rgba(0,0,0,0.85);
+  }
+  .unzip {
+    position: relative;
+    display: block;
+    width: 270px;
+    height: 205px;
+    overflow: hidden;
+  }
+  .unzip img {
+    position: absolute;
+    inset: 0;
+    width: 270px;
+    height: 205px;
+    transition: clip-path 0.9s var(--ease-row);
+  }
+  .unzip .left { clip-path: polygon(-60px -20px, 49.5px -20px, 135px 70px, 135px 205px, -60px 205px); }
+  .unzip .right { clip-path: polygon(330px -20px, 220.5px -20px, 135px 70px, 135px 205px, 330px 205px); }
+  .teeth {
+    position: absolute;
+    left: 135px;
+    top: 0;
+    transform: translateY(70px);
+    transition: transform 0.9s var(--ease-row);
+  }
+  .teeth i {
+    position: absolute;
+    left: -6px;
+    width: 12px;
+    height: 300px;
+    background:
+      repeating-linear-gradient(to bottom, #c9ced2 0 3px, transparent 3px 5px) center / 5px 100% no-repeat,
+      #17181a;
+  }
+  .teeth i:nth-child(1), .teeth i:nth-child(2) { bottom: 0; transform-origin: 50% 100%; }
+  .teeth i:nth-child(1) { transform: rotate(-43.53deg); }
+  .teeth i:nth-child(2) { transform: rotate(43.53deg); }
+  .teeth i:nth-child(3) { top: 0; }
+  .teeth b {
+    position: absolute;
+    left: -6px;
+    top: 1px;
+    width: 12px;
+    height: 32px;
+    border-top: 6px solid #aab1b6;
+    border-radius: 2px 2px 6px 6px;
+    background: #e0131f;
+  }
+  .row--undressed:is(:hover,:focus-visible) .unzip .left { clip-path: polygon(-60px -20px, -47.4px -20px, 135px 172px, 135px 205px, -60px 205px); }
+  .row--undressed:is(:hover,:focus-visible) .unzip .right { clip-path: polygon(330px -20px, 317.4px -20px, 135px 172px, 135px 205px, 330px 205px); }
+  .row--undressed:is(:hover,:focus-visible) .teeth { transform: translateY(172px); }
+
   /* Garage article: the article's service record at night. The card is a
      line from the log: planned one hour, and hovering shows what it took. */
   .row--hour {
@@ -432,7 +505,26 @@
 </header>
 
 <main>
-  <a class="row row--hour" href="article/an-hour-on-paper/" style="--i:0">
+  <a class="row row--undressed" href="article/five-laptops-undressed/" style="--i:0">
+    <span class="copy">
+      <span class="eyebrow">article &middot; five laptops &middot; 2013 to 2026</span>
+      <span class="row-title">Undressed</span>
+      <span class="desc">I&rsquo;ve bought five laptops since 2013, and this month I took the bottom off all of them. Inside: fans that run backwards, pipes developed for spacecraft, and a map reference to the garage where HP started.</span>
+      <span class="enter">Enter <span class="arrow">&rarr;</span></span>
+    </span>
+    <span class="scene">
+      <span class="garment" aria-hidden="true">
+        <span class="unzip">
+          <img src="article/five-laptops-undressed/image/thumb-inside.webp" alt="" width="540" height="411">
+          <img class="left" src="article/five-laptops-undressed/image/thumb-underside.webp" alt="" width="540" height="411">
+          <img class="right" src="article/five-laptops-undressed/image/thumb-underside.webp" alt="" width="540" height="411">
+          <span class="teeth"><i></i><i></i><i></i><b></b></span>
+        </span>
+      </span>
+    </span>
+  </a>
+
+  <a class="row row--hour" href="article/an-hour-on-paper/" style="--i:1">
     <span class="copy">
       <span class="eyebrow">article &middot; home garage &middot; from my maintenance log</span>
       <span class="row-title">An hour, on paper</span>
@@ -449,7 +541,7 @@
     </span>
   </a>
 
-  <a class="row row--lumixlut" href="article/lumix-s9-capture-one-lut/" style="--i:1">
+  <a class="row row--lumixlut" href="article/lumix-s9-capture-one-lut/" style="--i:2">
     <span class="copy">
       <span class="eyebrow">article &middot; lumix s9 &middot; capture one in camera</span>
       <span class="row-title">The LUT was perfect. The picture was grey.</span>
@@ -464,7 +556,7 @@
     </span>
   </a>
 
-  <a class="row row--z8icc" href="article/nikon-z8-capture-one-vs-cobalt/" style="--i:2">
+  <a class="row row--z8icc" href="article/nikon-z8-capture-one-vs-cobalt/" style="--i:3">
     <span class="copy">
       <span class="eyebrow">article &middot; nikon z8 &middot; three camera profiles</span>
       <span class="row-title">CaptureOne vs Cobalt: same greys, new greens</span>
@@ -501,7 +593,7 @@
     </span>
   </a>
 
-  <a class="row row--practicum" href="sub/practicum/dist/" style="--i:3">
+  <a class="row row--practicum" href="sub/practicum/dist/" style="--i:4">
     <span class="copy">
       <span class="eyebrow">logbook &middot; management practice &middot; one day at a time</span>
       <span class="row-title">Practicum</span>

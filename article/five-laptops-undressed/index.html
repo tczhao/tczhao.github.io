@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Undressed: five laptops, 2013 to 2026</title>
+<link rel="canonical" href="https://tianchuzhao.com/article/five-laptops-undressed/">
+<meta name="description" content="I've bought five laptops since 2013, and this month I took the bottom off all of them. Pull the zips to see what thirteen years of laptops look like inside.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Undressed: five laptops, 2013 to 2026">
+<meta property="og:description" content="I've bought five laptops since 2013, and this month I took the bottom off all of them. Pull the zips to see what thirteen years of laptops look like inside.">
+<meta property="og:url" content="https://tianchuzhao.com/article/five-laptops-undressed/">
+<meta property="og:image" content="https://tianchuzhao.com/article/five-laptops-undressed/image/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Undressed: five laptops, 2013 to 2026","description":"I've bought five laptops since 2013, and this month I took the bottom off all of them. Pull the zips to see what thirteen years of laptops look like inside.","datePublished":"2026-12-20","author":{"@type":"Person","name":"Tianchu Zhao"},"image":"https://tianchuzhao.com/article/five-laptops-undressed/image/og.jpg","mainEntityOfPage":"https://tianchuzhao.com/article/five-laptops-undressed/"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+/* Deconstructed tailoring: cold white cloth, black type, one red thread that runs down the page and marks every finding. */
+:root { color-scheme: light; --cloth: #f1f3f4; --ink: #101112; --thread: #e0131f; --grey: #5c6266; --shade: #dde1e4; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--cloth); color: var(--ink); font: 400 18px/1.5 "Familjen Grotesk", "Helvetica Neue", Arial, sans-serif; overflow-x: clip; -webkit-font-smoothing: antialiased; }
+p { margin: 0; text-wrap: pretty; } p + p { margin-top: .9em; }
+h1, h2 { margin: 0; font-weight: 700; letter-spacing: -.055em; line-height: .86; text-wrap: balance; }
+h1 { font-size: min(21vw, 284px); margin-left: -.04em; }
+h2 { font-size: clamp(48px, 7.4vw, 112px); }
+:focus-visible { outline: 3px solid var(--thread); outline-offset: 4px; }
+.wrap { max-width: 1280px; margin-inline: auto; padding-inline: clamp(18px, 3vw, 43px); }
+
+.hero { padding-top: 20px; }
+.hero .by { display: flex; justify-content: space-between; font-weight: 500; font-size: 16px; }
+.hero .by a { color: inherit; text-underline-offset: 4px; }
+.hero .under { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 30px 44px; align-items: center; margin-top: 26px; }
+.hero .intro { font-size: clamp(20px, 1.75vw, 25px); line-height: 1.3; font-weight: 500; }
+.hero .meta { font-size: 18px; line-height: 1.5; color: var(--grey); margin-top: 26px; }
+
+/* Zip stage */
+.stage svg { display: block; width: 100%; height: auto; overflow: hidden; touch-action: pan-y; }
+.stage .pin { transition: opacity .2s; }
+.stage .pull { cursor: grab; touch-action: none; }
+.zip { display: flex; align-items: center; gap: 16px; height: 48px; font-weight: 600; font-size: 16px; }
+.zip input { flex: 1; height: 44px; margin: 0; appearance: none; background: none; cursor: grab; }
+.zip input::-webkit-slider-runnable-track { height: 10px; background: repeating-linear-gradient(90deg, var(--ink) 0 4px, transparent 4px 8px); }
+.zip input::-moz-range-track { height: 10px; background: repeating-linear-gradient(90deg, var(--ink) 0 4px, transparent 4px 8px); }
+.zip input::-webkit-slider-thumb { appearance: none; width: 46px; height: 26px; margin-top: -8px; background: var(--thread); border-radius: 5px 14px 14px 5px; border: 0; }
+.zip input::-moz-range-thumb { width: 46px; height: 26px; background: var(--thread); border-radius: 5px 14px 14px 5px; border: 0; }
+
+.look { padding-block: clamp(48px, 7vw, 104px); }
+.look .wrap { display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); gap: 26px 52px; align-items: center; }
+.look:nth-of-type(even) .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr); }
+.look:nth-of-type(even) .stage { order: 2; }
+.look .stage { width: var(--w); margin-inline: auto; }
+.look h2 { font-size: clamp(48px, 5.6vw, 88px); }
+.look .meta { font-weight: 500; color: var(--grey); margin: 10px 0 24px; }
+.finds { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
+.finds li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 12px; }
+.finds i { font-style: normal; font-weight: 700; font-size: 16px; width: 32px; height: 32px; border: 2px solid var(--thread); border-radius: 50%; display: grid; place-items: center; line-height: 1; }
+.hero .finds { font-size: 18px; font-weight: 400; line-height: 1.5; margin-top: 20px; }
+
+/* Basting stitch between sections */
+.stitch { height: 0; border: 0; border-top: 4px dashed var(--thread); margin: 0; }
+
+.black { background: var(--ink); color: #fff; padding-block: clamp(56px, 8vw, 120px); }
+.head { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 24px 60px; align-items: end; margin-bottom: 44px; }
+.trims { display: grid; grid-template-columns: 92px repeat(5, minmax(0, 1fr)); gap: clamp(5px, .9vw, 12px); align-items: center; }
+.trims b { font-size: clamp(14px, 1.4vw, 19px); } .trims img { width: 100%; display: block; }
+.trims .none { aspect-ratio: 4/3; border: 2px dashed var(--thread); display: grid; place-items: center; font-size: clamp(13px, 1.3vw, 17px); color: #ffb7bb; text-align: center; }
+
+.restack { padding-block: clamp(56px, 8vw, 120px); }
+/* The stack: each laptop cut from one photo of all five, re-sorted */
+.sorts { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 40px; }
+.sorts button { font: 600 17px/1 "Familjen Grotesk", "Helvetica Neue", Arial, sans-serif; color: inherit; background: none; border: 2px solid var(--ink); border-radius: 0; min-height: 46px; padding: 0 18px; cursor: pointer; }
+.sorts button:hover { background: var(--shade); }
+.sorts button[aria-pressed=true] { background: var(--thread); border-color: var(--thread); color: #fff; }
+.table { border-bottom: 4px solid var(--ink); }
+#stack { position: relative; transition: height .5s; }
+.lap { position: absolute; inset: 0 0 auto; display: grid; grid-template-columns: 84px minmax(0, 1fr) 330px; gap: 20px; align-items: center; transition: transform .7s cubic-bezier(.3, 1.2, .4, 1); }
+.lap img { display: block; width: var(--w); height: auto; margin-inline: auto; }
+.lap b { text-align: right; }
+.lap .val { display: flex; align-items: baseline; gap: 12px; white-space: nowrap; }
+.lap small { font-size: 17px; font-weight: 500; color: var(--grey); }
+.lap small:empty { display: none; }
+.lap span { min-width: 3.4em; font-weight: 700; font-size: clamp(22px, 2.2vw, 30px); letter-spacing: -.04em; line-height: 1; }
+footer { padding-block: 36px 64px; font-size: 16px; color: var(--grey); } footer p { max-width: 84ch; }
+
+@media (max-width: 860px) {
+  .hero .under, .look .wrap, .look:nth-of-type(even) .wrap, .head { grid-template-columns: minmax(0, 1fr); }
+  .look:nth-of-type(even) .stage { order: 0; }
+  .hero .under { margin-top: 18px; } .hero .intro { order: 2; } .hero .stage { width: 85.4%; margin-inline: auto; }
+  .trims { grid-template-columns: repeat(5, minmax(0, 1fr)); } .trims > b:not(.col) { grid-column: 1 / -1; margin-top: 12px; } .trims .corner { display: none; }
+  .trims .col { font-size: 13px; }
+}
+@media (max-width: 1080px) {
+  .lap { grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; padding-bottom: 10px; }
+  .lap b { text-align: left; order: 1; } .lap .val { order: 2; flex-direction: row-reverse; gap: 8px; } .lap span { min-width: 0; } .lap small { font-size: 16px; } .lap img { grid-column: 1 / -1; order: 3; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <div class="by"><a href="/">Tianchu Zhao</a><span>December 2026</span></div>
+  <h1>Undressed</h1>
+  <div class="under">
+    <div class="intro"><p>I've bought five laptops since 2013. This month I took the bottom off each one and photographed what was under it.</p><p>Here they are, newest first. Pull each zip all the way down to find the numbered parts.</p>
+      <p class="meta">HyperX OMEN MAX 16<br>December 2026, $5,500, 2.97 kg</p>
+      <ol class="finds" data-finds="omen"></ol></div>
+    <div class="stage" data-id="omen"></div>
+  </div>
+</div></header>
+<div style="height:clamp(48px,6vw,88px)"></div>
+<hr class="stitch">
+<main id="looks"></main>
+
+<section class="black"><div class="wrap">
+  <div class="head"><h2>Trims and fastenings</h2><p>The same sockets, cropped from my photos. Ethernet and HDMI made it through all thirteen years. The SD slot went after 2018, USB-C arrived in 2016, and the charger socket was square in 2013, round in 2016 and 2018, square in 2021 and round again in 2026.</p></div>
+  <div class="trims" id="trims"></div>
+</div></section>
+
+<section class="restack"><div class="wrap">
+  <div class="head"><h2>Restack them</h2><p>All five from behind, cut from one photo and at their true relative widths. They start with the newest on top. Pick another measure and the most goes to the bottom.</p></div>
+  <div class="sorts" id="sorts" role="group" aria-label="Stack by"></div>
+  <div class="table"><div id="stack"></div></div>
+</div></section>
+<footer><div class="wrap"><p>CPU is the Cinebench R23 multi-core score, and Graphics is the 3DMark Time Spy graphics score. Prices are in Australian dollars.</p></div></footer>
+
+<script>
+{
+// From my purchase records, newest first. mm is the case width, used only to draw the laptops at their relative sizes.
+const LAPTOPS = [
+  { id: "omen", name: "OMEN", full: "HyperX OMEN MAX 16", date: [2026, 12], price: 5500, kg: 2.97, cpu: "Core Ultra 9 290HX Plus", r23: 39870, gpu: "RTX 5090", graphics: 24600, wh: 83, watts: 460, mm: 357, slice: [1506, 164] },
+  { id: "legion", name: "Legion", full: "Lenovo Legion 5 Pro", date: [2021, 9], price: 2250, kg: 2.45, cpu: "Core i7-11800H", r23: 11660, gpu: "RTX 3070", graphics: 10900, wh: 80, watts: 300, mm: 356, slice: [1509, 130] },
+  { id: "aero", name: "Aero", full: "Gigabyte Aero 15X v8", date: [2018, 12], price: 2914, kg: 2, cpu: "Core i7-8750H", r23: 5980, gpu: "GTX 1070 Max-Q", graphics: 4690, wh: 94, watts: 200, mm: 356, slice: [1521, 102] },
+  { id: "metabox", name: "Metabox", full: "Metabox Prime P670RP", date: [2016, 11], price: 2200, kg: 3.2, cpu: "Core i7-6700HQ", r23: 4100, gpu: "GTX 1060", graphics: 3600, wh: 60, watts: 200, mm: 418, slice: [1779, 162] },
+  { id: "u430p", name: "U430p", full: "Lenovo IdeaPad U430p", date: [2013, 7], price: 1000, kg: 1.71, cpu: "Core i5-4200U", r23: 1340, gpu: "GT 730M", graphics: 280, wh: 52, watts: 65, mm: 336, slice: [1432, 90] },
+];
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const num = (v) => v.toLocaleString("en-AU"), money = (v) => `$${num(v)}`;
+const $ = (id) => document.getElementById(id), L = Object.fromEntries(LAPTOPS.map((l) => [l.id, l]));
+// Picture heights at 1548 wide, then each finding with its position on the picture
+const open = {
+  omen: { h: 1178, finds: [[235, 370, "These fans can run backwards. Between games they change direction and blow out their own dust."], [1034, 430, "37.44307°N, 122.15481°W is the Palo Alto garage where HP started. Its first big order came from Disney: eight sound testers, for the <em>Fantasia</em> sound system."], [1230, 960, "At the charger's full 460 W, this battery would last 11 minutes."]] },
+  u430p: { h: 1084, finds: [[1120, 208, "In Cinebench this processor scores 1,340 using both its cores. The 2026 OMEN scores 2,180 using one."], [780, 240, "The benchmark I use for graphics came out three years after this laptop, which scores 280. It would take 88 of these to match the 2026 OMEN."], [95, 92, "Lenovo brought out this square charger plug in 2012. The 2021 Legion still takes the same one."]] },
+  metabox: { h: 1078, finds: [[853, 250, "The copper pipes are hollow. A little water inside boils at the hot end and turns back to liquid at the cool end. Los Alamos developed the idea in 1963 for spacecraft."], [411, 525, "This bare patch is marked 3G/LTE. The board was designed to take a mobile modem, but mine was built without one."], [1037, 490, "32 GB of memory, in 2016. The 2026 OMEN has 32 GB too."]] },
+  aero: { h: 1097, finds: [[780, 290, "The graphics chip is a GTX 1070 Max-Q. Max-Q is a rocket term: the point in a launch when the air pushes hardest on the rocket."], [500, 818, "Airlines generally let you carry a battery of up to 100 Wh without asking. This one is 94.24."], [305, 874, "The battery maker has aerospace roots too. Getac was co-founded by GE Aerospace in 1989, which is where the GE comes from."]] },
+  legion: { h: 1127, finds: [[950, 170, "The metal is stamped Y560P. That's the name of a different Lenovo, an IdeaPad from 2011."], [760, 345, "In early 2021 graphics cards were so scarce that crypto miners reportedly bought racks of laptops instead, with RTX 30 chips like the RTX 3070 in this one."], [880, 1010, "The battery tells you not to open it in 14 languages. Portuguese gets two goes."]] },
+};
+// The newest laptop opens the page; the rest follow, back to the first
+$("looks").innerHTML = LAPTOPS.slice(1).map((l) => `<section class="look" style="--w:${l.mm / 418 * 100}%"><div class="wrap"><div class="stage" data-id="${l.id}"></div><div><h2>${l.name}</h2><p class="meta">${l.full}<br>${MONTHS[l.date[1] - 1]} ${l.date[0]}, ${money(l.price)}, ${l.kg.toFixed(2)} kg</p><ol class="finds" data-finds="${l.id}"></ol></div></div></section>`).join("");
+document.querySelectorAll("[data-finds]").forEach((o) => { o.innerHTML = open[o.dataset.finds].finds.map(([, , t], i) => `<li><i>${i + 1}</i><span>${t}</span></li>`).join(""); });
+
+const W = 1548, C = W / 2;
+function zip(host, t0) {
+  const id = host.dataset.id, H = open[id].h, l = L[id];
+  host.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${l.full}, underside opening to show the inside">
+    <defs><clipPath id="cl-${id}"><path/></clipPath><clipPath id="cr-${id}"><path/></clipPath><linearGradient id="m-${id}" x2="1" y2="0"><stop stop-color="#fafbfc"/><stop offset=".5" stop-color="#9aa1a6"/><stop offset="1" stop-color="#e6e9eb"/></linearGradient></defs>
+    <image href="image/internal-${id}.webp" width="${W}" height="${H}"/><g class="pins">${open[id].finds.map(([x, y], i) => `<g transform="translate(${x} ${y})"><g class="pin"><circle r="16" fill="#fff" stroke="#e0131f" stroke-width="2.5"/><text text-anchor="middle" dy="5.5" font-size="16" font-weight="700" fill="#101112">${i + 1}</text></g></g>`).join("")}</g>
+    ${["l", "r"].map((s) => `<g class="${s}"><g clip-path="url(#c${s}-${id})"><image href="image/bottom-${id}.webp" width="${W}" height="${H}"/><path class="e" fill="none" stroke="#000" stroke-opacity=".25" stroke-width="110"/><path class="e" fill="none" stroke="#17181a" stroke-width="62"/></g><path class="e" fill="none" stroke="#c9ced2" stroke-width="20" stroke-dasharray="9 8"/></g>`).join("")}
+    <g class="seam"><path fill="none" stroke="#17181a" stroke-width="62"/><path fill="none" stroke="#c9ced2" stroke-width="26" stroke-dasharray="9 8"/></g>
+    <g class="pull"><rect x="-110" y="-70" width="220" height="330" fill="transparent"/><path d="M-30-34H30L22 30H-22Z" fill="url(#m-${id})" stroke="#4d5358" stroke-width="3"/><path d="M-11 12H11V56H-11Z" fill="#7d858a"/><path d="M-25 48Q0 36 25 48L33 190Q0 214-33 190Z" fill="#e0131f"/><circle cy="74" r="11" fill="#17181a"/></g></svg>
+    <label class="zip">Zip<input type="range" min="0" max="100" value="${t0 * 100}" aria-label="Unzip the ${l.name}"></label>`;
+  const svg = host.querySelector("svg"), input = host.querySelector("input"), q = (s) => svg.querySelector(s), pins = svg.querySelectorAll(".pin");
+  function set(t) {
+    const y = H * (.06 + .8 * Math.min(1, t / .8)), a = C * 1.3 * Math.min(1, t / .8) ** .8, dx = t > .8 ? ((t - .8) / .2) ** 1.5 * W * .66 : 0;
+    const edge = (s) => `M${C + s * a} -20C${C + s * a} ${y * .46} ${C + s * 6} ${y * .6} ${C} ${y}`;
+    for (const [k, s] of [["l", -1], ["r", 1]]) {
+      const far = C + s * (C + 20);
+      q(`#c${k}-${id} path`).setAttribute("d", `${edge(s)}V${H + 20}H${far}V-20Z`);
+      svg.querySelectorAll(`.${k} .e`).forEach((p) => p.setAttribute("d", edge(s) + (dx ? `V${H + 20}` : "")));
+      q(`.${k}`).setAttribute("transform", `translate(${s * dx} 0)`);
+    }
+    svg.querySelectorAll(".seam path").forEach((p) => p.setAttribute("d", dx ? "" : `M${C} ${y}V${H + 20}`));
+    // A number shows once the zip has cleared it
+    open[id].finds.forEach(([px, py], i) => {
+      let gap = py < y ? 0 : -60;
+      for (let u = 0; u <= 1 && py < y; u += .02) { const v = 1 - u, cy = -20 * v ** 3 + 3 * v * v * u * y * .46 + 3 * v * u * u * y * .6 + u ** 3 * y; if (cy >= py) { gap = a * (v ** 3 + 3 * v * v * u); break; } }
+      pins[i].style.opacity = Math.abs(px - C) + 46 < gap + dx ? 1 : 0;
+    });
+    q(".pull").setAttribute("transform", `translate(${C + dx} ${Math.min(y, H - 190)})`);
+  }
+  input.addEventListener("input", () => set(input.value / 100));
+  const pull = q(".pull");
+  pull.addEventListener("pointerdown", (e) => { pull.setPointerCapture(e.pointerId); e.preventDefault(); });
+  pull.addEventListener("pointermove", (e) => {
+    if (!pull.hasPointerCapture(e.pointerId)) return;
+    const b = svg.getBoundingClientRect(), v = Math.max(0, Math.min(1, (e.clientY - b.top) / b.height * 1.02 - .04));
+    input.value = v * 100; set(v);
+  });
+  const pinSize = new ResizeObserver(() => { if (!svg.clientWidth) return; const k = W / svg.clientWidth * Math.min(1, Math.max(.75, svg.clientWidth / 700)); pins.forEach((p) => p.setAttribute("transform", `scale(${k})`)); });
+  pinSize.observe(svg);
+  set(t0);
+  return (t) => { input.value = t * 100; set(t); };
+}
+document.querySelectorAll(".stage").forEach((s) => {
+  const go = zip(s, .7);
+  // The first one unzips itself once on load
+  if (s.dataset.id === LAPTOPS[0].id && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    let t0 = 0, held = false; s.addEventListener("pointerdown", () => { held = true; }, { once: true });
+    requestAnimationFrame(function step(n) { t0 ||= n; const p = Math.min(1, (n - t0) / 1600); if (held) return; go(.7 * (1 - (1 - p) ** 3)); if (p < 1) requestAnimationFrame(step); });
+  }
+});
+
+const trims = [["Charger", "power"], ["Ethernet", "ethernet"], ["HDMI", "hdmi"], ["SD card", "sd"], ["USB-C", "usbc"]], missing = { "sd-legion": 1, "sd-omen": 1, "usbc-u430p": 1 };
+$("trims").innerHTML = `<b class="corner"></b>${LAPTOPS.map((l) => `<b class="col">${l.name}<br>${l.date[0]}</b>`).join("")}` + trims.map(([n, k]) => `<b>${n}</b>` + LAPTOPS.map((l) => missing[`${k}-${l.id}`] ? `<div class="none">None</div>` : `<img loading="lazy" src="image/port-${k}-${l.id}.webp" alt="${l.name} ${n} socket">`).join("")).join("");
+
+// Each measure: what to sort by (least goes on top), what to print, and the part it belongs to
+const sorts = {
+  Date: [(l) => -(l.date[0] * 12 + l.date[1]), (l) => `${MONTHS[l.date[1] - 1].slice(0, 3)} ${l.date[0]}`],
+  Price: [(l) => l.price, (l) => money(l.price)],
+  Weight: [(l) => l.kg, (l) => `${l.kg.toFixed(2)} kg`],
+  CPU: [(l) => l.r23, (l) => num(l.r23), (l) => l.cpu],
+  Graphics: [(l) => l.graphics, (l) => num(l.graphics), (l) => l.gpu],
+  Battery: [(l) => l.wh, (l) => `${l.wh} Wh`],
+  Charger: [(l) => l.watts, (l) => `${l.watts} W`],
+};
+const stack = $("stack");
+let by = "Date";
+$("sorts").innerHTML = Object.keys(sorts).map((k) => `<button type="button">${k}</button>`).join("");
+stack.innerHTML = LAPTOPS.map((l) => `<div class="lap" data-id="${l.id}"><b>${l.name}</b><img style="--w:${l.mm / 418 * 100}%" src="image/slice-${l.id}.webp" width="${l.slice[0]}" height="${l.slice[1]}" alt=""><div class="val"><span></span><small></small></div></div>`).join("");
+function restack() {
+  const [key, label, part] = sorts[by];
+  let y = 0;
+  [...LAPTOPS].sort((a, b) => key(a) - key(b)).forEach((l) => {
+    const row = stack.querySelector(`[data-id=${l.id}]`);
+    row.querySelector("span").textContent = label(l);
+    row.querySelector("small").textContent = part ? part(l) : "";
+    row.style.transform = `translateY(${y}px)`;
+    y += row.offsetHeight;
+  });
+  stack.style.height = `${y}px`;
+  $("sorts").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.textContent === by));
+}
+$("sorts").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { by = b.textContent; restack(); } });
+const stackWidth = new ResizeObserver(restack);
+stackWidth.observe($("sorts"));
+restack();
+}
+</script>
+</body>
+</html>
