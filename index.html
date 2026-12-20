@@ -151,6 +151,14 @@
     display: flex;
     justify-content: center;
   }
+  /* Every row's picture is the same size. The ratio is the one that keeps the
+     LUT photo at 3:2 and the colour patches square. */
+  .scene > * {
+    width: 308px;
+    max-width: 100%;
+    min-height: 0;
+    aspect-ratio: 308 / 211;
+  }
 
   /* Laptop article: the newest laptop's underside on a stitched garment
      label. The zip's two edges keep one angle, so the cloth and the teeth
@@ -167,8 +175,8 @@
     font-stretch: 112%;
   }
   .garment {
-    display: block;
-    padding: 19px;
+    display: grid;
+    place-content: center;
     border-radius: 3px;
     background: #f1f3f4;
     outline: 2px dashed #e0131f;
@@ -181,6 +189,7 @@
     width: 270px;
     height: 205px;
     overflow: hidden;
+    transform: scale(0.87);
   }
   .unzip img {
     position: absolute;
@@ -225,8 +234,9 @@
   .row--undressed:is(:hover,:focus-visible) .unzip .right { clip-path: polygon(330px -20px, 317.4px -20px, 135px 172px, 135px 205px, 330px 205px); }
   .row--undressed:is(:hover,:focus-visible) .teeth { transform: translateY(172px); }
 
-  /* Garage article: the article's service record at night. The card is a
-     line from the log: planned one hour, and hovering shows what it took. */
+  /* Garage article: the Forester up on a stand with its front wheel off, the
+     rust in the hub that held the axle. The wall clock shades the hour that
+     was planned; hovering runs it on to the four it took. */
   .row--hour {
     --ac: #f0a35e;
     color: #ece6da;
@@ -240,67 +250,44 @@
     font-weight: 650;
     font-stretch: 112%;
   }
-  .record-card {
+  .garage {
     display: block;
-    width: 290px;
-    padding: 14px 16px 16px;
     border-radius: 4px;
     background: #f4efe4;
-    color: #1d1b16;
-    font-family: 'Spline Sans Mono', ui-monospace, monospace;
-    box-shadow: inset 0 0 0 1px rgba(0,0,0,0.06), 0 16px 34px -18px rgba(0,0,0,0.85);
-    transform: rotate(-1.2deg);
+    box-shadow: 0 16px 34px -18px rgba(0,0,0,0.85);
   }
-  .rc-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    padding-bottom: 10px;
-    margin-bottom: 6px;
-    border-bottom: 2px solid #1d1b16;
-    font-size: 9.5px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: #5b554a;
-  }
-  .rc-stamp {
-    padding: 2px 6px 1px;
-    border: 1.2px solid #b5400f;
-    border-radius: 2px;
-    color: #b5400f;
-    font-weight: 500;
-  }
-  .rc-row {
-    display: grid;
-    grid-template-columns: 52px 1fr 28px;
-    align-items: center;
-    gap: 8px;
-    margin-top: 8px;
-    font-size: 10px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: #5b554a;
-  }
-  .rc-track {
-    display: flex;
-    gap: 2px;
-    height: 14px;
-    border-radius: 3px;
-    background: rgba(29,27,22,0.06);
-  }
-  .rc-plan { width: 25%; border-radius: 3px; background: #8f877a; }
-  .rc-over { width: 0; border-radius: 3px; background: #e2582a; transition: width 0.9s var(--ease-row); }
-  .rc-val, .rc-note { position: relative; display: block; }
-  .rc-val { text-align: right; color: #1d1b16; font-weight: 500; }
-  .rc-note { margin-top: 12px; font-size: 10px; letter-spacing: 0.04em; }
-  .rc-val .after, .rc-note .after { position: absolute; right: 0; top: 0; opacity: 0; transition: opacity 0.4s ease 0.5s; }
-  .rc-note .after { left: 0; right: auto; color: #b5400f; }
-  .rc-note .before { color: #8f877a; }
-  .rc-val .before, .rc-note .before { transition: opacity 0.3s ease; }
-  .row--hour:is(:hover,:focus-visible) .rc-over { width: calc(75% - 2px); }
-  .row--hour:is(:hover,:focus-visible) :is(.rc-val, .rc-note) .before { opacity: 0; }
-  .row--hour:is(:hover,:focus-visible) :is(.rc-val, .rc-note) .after { opacity: 1; }
+  .g-floor { fill: #d9cfba; }
+  .g-clock { fill: #1d1b16; }
+  .g-face { fill: #fffdf8; stroke: #1d1b16; stroke-width: 7; }
+  .g-plan, .g-over { fill: none; stroke-width: 48; }
+  .g-plan { stroke: #b9b09f; stroke-dasharray: 1 12; }
+  .g-over { stroke: #e2582a; stroke-dasharray: 0 12; transition: stroke-dasharray 1.4s var(--ease-row); }
+  .g-ticks { stroke: #1d1b16; stroke-width: 4; }
+  .g-hand { fill: none; stroke: #1d1b16; stroke-width: 6; stroke-linecap: round; transition: transform 1.4s var(--ease-row); }
+  .g-minute { stroke-width: 4; }
+  .g-hour { transform: rotate(30deg); }
+  .g-tools { fill: #5b554a; }
+  .g-rail { stroke: #b9b09f; stroke-width: 6; stroke-linecap: round; }
+  .g-arch { fill: #1d1b16; }
+  .g-body { fill: #e2582a; }
+  .g-clad { fill: #33302a; stroke: #33302a; stroke-width: 1.5; }
+  .g-glass { fill: #2b3136; }
+  .g-line { fill: none; stroke: #8f2f10; stroke-width: 2.5; stroke-linecap: round; }
+  .g-rack { fill: none; stroke: #33302a; stroke-width: 5; }
+  .g-lamp { fill: #fff3d6; }
+  .g-tail { fill: #8f1d12; }
+  .g-disc { fill: #c9ced2; stroke: #8b9196; stroke-width: 2; }
+  .g-caliper { fill: #5b554a; }
+  .g-rust { fill: #a5521f; }
+  .g-studs { stroke: #f4efe4; stroke-width: 4.5; stroke-linecap: round; }
+  .g-tyre { fill: #1d1b16; }
+  .g-rim { fill: #c9ced2; }
+  .g-spokes { stroke: #5f666b; stroke-width: 6; }
+  .g-cap { fill: #1d1b16; }
+  .g-stand { fill: #7a7362; }
+  .row--hour:is(:hover,:focus-visible) .g-over { stroke-dasharray: 3 12; }
+  .row--hour:is(:hover,:focus-visible) .g-hour { transform: rotate(120deg); }
+  .row--hour:is(:hover,:focus-visible) .g-minute { transform: rotate(1080deg); }
 
   /* Lumix LUT article: neutral like the article, so the only colour in the
      row is the photograph */
@@ -318,7 +305,6 @@
   .frame {
     position: relative;
     display: block;
-    width: 260px;
     padding: 9px;
     border-radius: 6px;
     background: #0b0b0b;
@@ -327,7 +313,8 @@
   .frame img {
     display: block;
     width: 100%;
-    height: auto;
+    height: 100%;
+    object-fit: cover;
     border-radius: 3px;
   }
   /* The article's second test photo, split like its sliders: V-Log as the
@@ -338,6 +325,7 @@
     top: 9px;
     left: 9px;
     width: calc(100% - 18px);
+    height: calc(100% - 18px);
     clip-path: inset(0 0 0 50%);
     transition: clip-path 0.9s var(--ease-row);
   }
@@ -370,8 +358,8 @@
   }
   .checker {
     display: grid;
-    grid-template-columns: repeat(6, 30px);
-    grid-auto-rows: 30px;
+    grid-template-columns: repeat(6, 1fr);
+    grid-auto-rows: 1fr;
     gap: 5px;
     padding: 10px;
     border-radius: 4px;
@@ -408,9 +396,8 @@
   .logbook {
     position: relative;
     display: grid;
-    gap: 17px;
-    width: 236px;
-    padding: 22px 22px 24px 50px;
+    align-content: space-between;
+    padding: 26px 26px 26px 50px;
     border: 1px solid rgba(158,190,214,0.22);
     border-radius: 4px;
     background: #171d24;
@@ -481,6 +468,10 @@
     }
     .scene { justify-content: flex-start; }
   }
+  /* Below this the pictures are narrower than 308px */
+  @media (max-width: 347px) {
+    .unzip { transform: scale(0.77); }
+  }
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
@@ -532,12 +523,65 @@
       <span class="enter">Enter <span class="arrow">&rarr;</span></span>
     </span>
     <span class="scene">
-      <span class="record-card" aria-hidden="true">
-        <span class="rc-head"><span class="rc-stamp">Service record</span><span>Forester &middot; CV axle</span></span>
-        <span class="rc-row"><span>Planned</span><span class="rc-track"><span class="rc-plan"></span></span><span class="rc-val">1 h</span></span>
-        <span class="rc-row"><span>Actual</span><span class="rc-track"><span class="rc-plan"></span><span class="rc-over"></span></span><span class="rc-val"><span class="before">1 h</span><span class="after">4 h</span></span></span>
-        <span class="rc-note"><span class="before">On paper</span><span class="after">3 h stuck in the hub</span></span>
-      </span>
+      <svg class="garage" viewBox="0 -4 560 383.6" aria-hidden="true">
+        <defs>
+          <path id="spanner" d="M-4 14 V52 A10 10 0 1 0 4 52 V14 A11 11 0 0 0 8 -5 L4 -8 V2 L0 5 L-4 2 V-8 L-8 -5 A11 11 0 0 0 -4 14 Z M0 56.5 a4.5 4.5 0 1 1 0 9 a4.5 4.5 0 1 1 0 -9 Z" fill-rule="evenodd"/>
+        </defs>
+        <rect class="g-floor" y="318" width="560" height="62"/>
+
+        <g class="g-clock" transform="translate(104 92)">
+          <circle class="g-face" r="56"/>
+          <circle class="g-plan" r="24" pathLength="12" transform="rotate(-90)"/>
+          <circle class="g-over" r="24" pathLength="12" transform="rotate(-60)"/>
+          <path class="g-ticks" d="M0 -50 V-43 M50 0 H43 M0 50 V43 M-50 0 H-43"/>
+          <path class="g-hand g-hour" d="M0 0 V-29"/>
+          <path class="g-hand g-minute" d="M0 0 V-42"/>
+          <circle r="5"/>
+        </g>
+
+        <g class="g-tools" transform="translate(-6 -6)">
+          <path class="g-rail" d="M256 38 H500"/>
+          <use href="#spanner" transform="translate(282 50) scale(0.98)"/>
+          <use href="#spanner" transform="translate(320 48) scale(0.84)"/>
+          <use href="#spanner" transform="translate(354 46) scale(0.7)"/>
+          <path d="M400 34 h10 v64 q0 6 -5 6 q-5 0 -5 -6 Z"/>
+          <path d="M386 30 h34 q10 2 12 12 q-8 -3 -14 4 h-32 Z"/>
+          <path d="M466 36 h14 v26 l-4 6 h-6 l-4 -6 Z M471 68 h4 v34 l-2 5 l-2 -5 Z"/>
+        </g>
+
+        <g class="g-car" transform="translate(-12 0) rotate(5.5 446 318)">
+          <path class="g-arch" d="M142 236 H228 V287 H142 Z M403 236 H489 V287 H403 Z"/>
+          <g class="g-hub">
+            <circle class="g-disc" cx="185" cy="282" r="26"/>
+            <path class="g-caliper" d="M203 259 a30 30 0 0 1 11 30 l-12 -2 a18 18 0 0 0 -7 -18 Z"/>
+            <circle class="g-rust" cx="185" cy="282" r="12"/>
+            <path class="g-studs" d="M185 274.5 v0 M192.1 279.7 v0 M189.4 288.1 v0 M180.6 288.1 v0 M177.9 279.7 v0"/>
+          </g>
+          <path class="g-body" d="M98 288 Q90 286 90 272 L92 240 Q93 228 103 223 Q140 208 208 203 L262 157 Q270 150 284 149 Q340 145 400 147 L492 151 Q514 153 520 166 L536 206 Q543 212 543 224 V266 Q543 286 534 288 H490 A44 44 0 0 0 402 288 H229 A44 44 0 0 0 141 288 Z"/>
+          <path class="g-clad" d="M98 288 Q90 286 90 272 V268 H145 A44 44 0 0 0 141 288 Z M225 268 H406 A44 44 0 0 0 402 288 H229 A44 44 0 0 0 225 268 Z M486 268 H543 Q543 286 534 288 H490 A44 44 0 0 0 486 268 Z"/>
+          <path class="g-glass" d="M232 203 L272 168 Q277 164 286 163 L334 161 V203 Z M344 161 L420 161 L427 203 H344 Z M430 161 L486 163 Q498 164 502 173 L514 203 H437 Z"/>
+          <path class="g-line" d="M339 160 V268 M432 204 V244 M228 204 Q222 240 230 262"/>
+          <path class="g-line" d="M312 215 h16 M404 215 h16"/>
+          <path class="g-rack" d="M292 148 Q300 139 314 139 H472 Q486 140 492 150"/>
+          <path class="g-lamp" d="M96 238 Q97 229 106 225 L134 216 Q134 232 118 237 Z"/>
+          <path class="g-tail" d="M531 206 Q541 211 541 224 V238 H530 Z"/>
+          <g class="g-wheel">
+            <circle class="g-tyre" cx="446" cy="282" r="36"/>
+            <circle class="g-rim" cx="446" cy="282" r="22"/>
+            <path class="g-spokes" d="M446 282 V262 M446 282 L465 275.8 M446 282 L457.8 298.2 M446 282 L434.2 298.2 M446 282 L427 275.8"/>
+            <circle class="g-cap" cx="446" cy="282" r="5"/>
+          </g>
+        </g>
+
+        <path class="g-stand" d="M234 262 h6 v5 h14 v-5 h6 v13 h-8 v12 h6 l13 31 h8 v8 h-64 v-8 h8 l13 -31 h6 v-12 h-8 Z"/>
+
+        <g class="g-wheel" transform="translate(-10 4)">
+          <circle class="g-tyre" cx="66" cy="300" r="36"/>
+          <circle class="g-rim" cx="66" cy="300" r="22"/>
+          <path class="g-spokes" d="M66 300 V280 M66 300 L85 293.8 M66 300 L77.8 316.2 M66 300 L54.2 316.2 M66 300 L47 293.8"/>
+          <circle class="g-cap" cx="66" cy="300" r="5"/>
+        </g>
+      </svg>
     </span>
   </a>
 
@@ -606,6 +650,8 @@
         <span class="entry" style="--w:62%"></span>
         <span class="entry" style="--w:92%"></span>
         <span class="entry" style="--w:48%"></span>
+        <span class="entry" style="--w:78%"></span>
+        <span class="entry" style="--w:56%"></span>
         <span class="entry today" style="--w:72%"></span>
       </span>
     </span>
