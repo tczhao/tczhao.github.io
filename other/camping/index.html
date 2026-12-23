@@ -293,6 +293,7 @@
   }
   .tail p { font-size: var(--t-aside); color: var(--fg-mid); }
   .tail p + p { margin-top: 11px; }
+  .tail [data-page-views] { grid-column: 1 / -1; font-family: var(--font-mono); font-size: var(--t-micro); letter-spacing: 0.06em; color: var(--fg-dim); }
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition: none !important; animation: none !important; }
@@ -347,6 +348,7 @@
     .item.done .item-name { color: inherit; text-decoration: none; }
   }
 </style>
+<script src="/views.js" defer></script>
 </head>
 <body>
 
@@ -401,6 +403,7 @@
     <p>Under about 12&nbsp;kg with food and water is a comfortable overnight load. The sleeping bag is rated to the forecast low, not to the name of the season.</p>
     <p>The snake bandage and the beacon are the Australian entries. Neither weighs enough to argue about.</p>
   </div>
+  <p data-page-views hidden></p>
 </footer>
 
 <script>

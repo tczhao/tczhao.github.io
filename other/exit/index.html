@@ -452,6 +452,7 @@
   }
   .tail p { font-size: var(--t-aside); color: var(--fg-mid); }
   .tail p + p { margin-top: 11px; }
+  .tail [data-page-views] { grid-column: 1 / -1; font-family: var(--font-mono); font-size: var(--t-micro); letter-spacing: 0.06em; color: var(--fg-dim); }
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition: none !important; animation: none !important; }
@@ -464,6 +465,7 @@
     .rule, .notes li { break-inside: avoid; }
   }
 </style>
+<script src="/views.js" defer></script>
 </head>
 <body>
 
@@ -831,6 +833,7 @@
     <p>Four of the apartment&rsquo;s six triggers are readable from documents anyone can request: the AGM minutes, the 10-year capital works plan, the sinking fund balance and the council DA register.</p>
     <p>The other two are my own numbers - the monthly top-up and the rolling three-year return - and they only work if they are actually calculated on a schedule.</p>
   </div>
+  <p data-page-views hidden></p>
 </footer>
 
 </body>

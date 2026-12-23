@@ -212,6 +212,7 @@
     .pkill { opacity: 1; pointer-events: auto; }
   }
 </style>
+<script src="/views.js" defer></script>
 </head>
 <body>
 
@@ -250,7 +251,10 @@
     <button class="danger" id="newGame">New game</button>
   </div>
 
-  <div class="footer">Saved in this browser only. Nothing is uploaded.</div>
+  <div class="footer">
+    Saved in this browser only. Nothing is uploaded.
+    <div data-page-views hidden></div>
+  </div>
 </div>
 
 <script>

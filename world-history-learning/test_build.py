@@ -48,7 +48,7 @@ class StaticGenerationTests(unittest.TestCase):
         parser = PageParser()
         parser.feed(self.content)
         self.assertEqual(parser.articles, len(self.data['events']))
-        self.assertFalse(parser.source_scripts)
+        self.assertEqual(parser.source_scripts, ['/views.js'])  # the view counter, which the page works without
         self.assertNotIn("fetch(", self.content)
         self.assertNotIn('Serve this folder over HTTP', self.content)
         self.assertNotIn('<link rel="stylesheet"', self.content)

@@ -418,6 +418,7 @@
   }
   .tail p { max-width: 66ch; font-size: var(--t-read); color: var(--fg-mid); }
   .tail p + p { margin-top: var(--s2); }
+  .tail [data-page-views] { margin-top: var(--s3); font-family: var(--font-mono); font-size: var(--t-micro); letter-spacing: 0.06em; color: var(--fg-dim); }
 
   @media (max-width: 599px) {
     .dial, .rule-item { grid-template-columns: 1fr; }
@@ -432,6 +433,7 @@
     .phasenav { position: static; }
   }
 </style>
+<script src="/views.js" defer></script>
 </head>
 <body data-mode="full">
 
@@ -465,6 +467,7 @@
   <h2>The limit</h2>
   <p>Adapting the delivery is not adapting the message. If the plan is wrong you still say the plan is wrong - you are choosing the packaging, not the content. The moment the accommodation starts eating the substance, and the concern gets softened until it is no longer a concern, you have stopped working with someone and started failing them quietly.</p>
   <p>The cost here is also not shared evenly. The person doing the adapting is usually the one with less power in the room, and "communicate better" is advice that gets handed down far more often than it gets handed up. If you are the senior person, most of the value on this page is in noticing which dials your team has silently been matching to you, and moving toward them for once.</p>
+  <p data-page-views hidden></p>
 </footer>
 
 <script>

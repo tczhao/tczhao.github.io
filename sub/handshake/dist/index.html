@@ -312,7 +312,20 @@ button { font: inherit; color: inherit; }
   color: var(--ink);
 }
 
-.spine__foot { padding-top: calc(var(--u) * 1.5); border-top: 1px solid var(--rule); }
+.spine__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--u);
+  padding-top: calc(var(--u) * 1.5);
+  border-top: 1px solid var(--rule);
+}
+.spine__views {
+  font-family: var(--face-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.6875rem;
+  color: var(--ink-faint);
+}
 
 .ghost {
   padding: calc(var(--u) * 0.7) var(--u);
@@ -1558,6 +1571,7 @@ button { font: inherit; color: inherit; }
       <button class="ghost" id="theme-toggle" aria-label="Switch colour theme">
         <span id="theme-label">Lamplight</span>
       </button>
+      <span class="spine__views" data-page-views hidden></span>
     </div>
   </aside>
 
@@ -6392,3 +6406,4 @@ window.SITE = {
 })();
 
 </script>
+<script src="/views.js" defer></script>

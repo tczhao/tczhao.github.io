@@ -462,6 +462,7 @@
   }
   .tail p { max-width: 64ch; font-size: var(--t-read); color: var(--fg-mid); }
   .tail p + p { margin-top: var(--s2); }
+  .tail [data-page-views] { margin-top: var(--s3); font-family: var(--font-mono); font-size: var(--t-micro); letter-spacing: 0.06em; color: var(--fg-dim); }
 
   @media (max-width: 599px) {
     .conv, .rule-item { grid-template-columns: 1fr; }
@@ -475,6 +476,7 @@
     .phasenav { position: static; }
   }
 </style>
+<script src="/views.js" defer></script>
 </head>
 <body data-mode="full">
 
@@ -510,6 +512,7 @@
   <p>The limit is that a cadence cannot carry a fix that is not coming. Updates on a schedule, in front of a problem nobody is actually working, are a better-organised way of losing somebody, and they buy about one incident’s worth of patience before people learn what the schedule is worth. Everything here assumes the work is real and the writing is the part that is missing.</p>
   <p>The cost is also not carried evenly. The person who ends up writing these is often the most junior one in the thread, and “I do not have a date I would believe” is a much cheaper sentence to say with ten years behind you than with one. If you are the senior person there, the useful move is not to coach the update. It is to post the first one yourself, so everyone watching sees what it costs you to say you do not know.</p>
   <p>Very little of the framing here is originally mine. It came out of an escalation I was part of and did not handle well, and the sharpest parts of it were written by a colleague in the thread afterwards. It qualifies for this section on the usual grounds: I got it wrong first.</p>
+  <p data-page-views hidden></p>
 </footer>
 
 <script>

@@ -338,6 +338,11 @@ function localiseShell(shell, cfg) {
   return cfg.lang ? `<html lang="${escapeHTML(cfg.lang)}">\n` + html : html;
 }
 
+/* The one thing a built page links rather than carries: the site's own view
+ * counter. The page needs nothing from it, so a copy opened offline or as an
+ * Artifact, where the request fails, only goes without the number. */
+const VIEW_COUNTER = '<script src="/views.js" defer></script>\n';
+
 function assemble(cfg, mode) {
   const shell = localiseShell(fs.readFileSync(path.join(ENGINE, 'index.html'), 'utf8'), cfg);
   const files = contentFiles();
@@ -385,7 +390,7 @@ function assemble(cfg, mode) {
   if (mode === 'dist' && (html.includes('<link rel="stylesheet"') || /<script src=/.test(html))) {
     throw new Error('inlining incomplete - a src/href reference survived');
   }
-  return html;
+  return mode === 'dist' ? html + VIEW_COUNTER : html;
 }
 
 function build() {
@@ -423,4 +428,4 @@ function main() {
 
 if (require.main === module) main();
 
-module.exports = { build, validate, validateConfig, checkSource, localiseShell, loadSite, loadEntries, ROOT, ENGINE, CONTENT };
+module.exports = { build, validate, validateConfig, checkSource, localiseShell, loadSite, loadEntries, VIEW_COUNTER, ROOT, ENGINE, CONTENT };

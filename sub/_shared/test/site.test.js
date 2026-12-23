@@ -8,7 +8,7 @@ const fs = require('fs');
 const path = require('path');
 const assert = require('assert');
 const { boot, target, check, report, templateHole, ROOT } = require('./harness');
-const { validate, validateConfig, loadSite, loadEntries } = require('../lib/build');
+const { validate, validateConfig, loadSite, loadEntries, VIEW_COUNTER } = require('../lib/build');
 
 const T0 = new Date(2026, 7, 5, 9, 0, 0).getTime();
 const ARTIFACT_CEILING = 16 * 1024 * 1024;
@@ -224,7 +224,11 @@ if (config.cheatsheet) {
 check('the built file is self-contained and under the artifact ceiling', () => {
   const dist = path.join(ROOT, 'dist', 'index.html');
   assert.ok(fs.existsSync(dist), 'not built yet - run npm run build');
-  const html = fs.readFileSync(dist, 'utf8');
+  const built = fs.readFileSync(dist, 'utf8');
+  // The view counter is the single permitted link, so it is taken off the end
+  // and everything before it is held to the rule.
+  assert.ok(built.endsWith(VIEW_COUNTER), 'the view counter is missing from the built page');
+  const html = built.slice(0, -VIEW_COUNTER.length);
   assert.ok(!/<script\s+src=/i.test(html), 'a script src survived inlining');
   assert.ok(!/<link\s+rel="stylesheet"/i.test(html), 'a stylesheet link survived inlining');
 

@@ -235,6 +235,7 @@
     letter-spacing: 0.06em;
     color: var(--fg-dim);
   }
+  .tail [data-page-views] { margin-left: var(--s3); }
 
   @media (max-width: 599px) {
     .entry { grid-template-columns: 1fr; }
@@ -247,6 +248,7 @@
     *, *::before, *::after { transition: none !important; }
   }
 </style>
+<script src="/views.js" defer></script>
 </head>
 <body>
 
@@ -269,7 +271,7 @@
   <div id="entries"></div>
 </main>
 
-<footer class="tail wrap" id="tail"></footer>
+<footer class="tail wrap"><span id="tail"></span><span data-page-views hidden></span></footer>
 
 <script>
 // Newest first. Adding a course is a new folder plus one entry here.

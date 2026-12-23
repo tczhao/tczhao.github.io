@@ -37,7 +37,7 @@ For local development, build once and open `dev.html`. It links the shared engin
 this site's parts in place rather than inlining them. Both `dev.html` and `theme.css` are
 generated, and neither is tracked.
 
-`dist/index.html` is the shippable artifact: one file, no external requests, works offline.
+`dist/index.html` is the shippable artifact: one file, no external requests but the view counter, works offline.
 
 ## How a day works
 

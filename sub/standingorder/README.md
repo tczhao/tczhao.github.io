@@ -148,7 +148,7 @@ npm test          # engine mechanics, then this site's contracts
 npm run check     # both
 ```
 
-`dist/index.html` is the shippable artifact: one file, no external requests, works
+`dist/index.html` is the shippable artifact: one file, no external requests but the view counter, works
 offline. `dev.html` is the same page with its parts still linked, for iterating without a
 build step. Neither needs a server.
 

@@ -169,6 +169,7 @@
     .hero h1 { font-size: 27px; }
   }
 </style>
+<script src="/views.js" defer></script>
 </head>
 <body>
 
@@ -213,7 +214,10 @@
   <div class="stats" id="stats"></div>
   <div class="result" id="result"><div class="empty">Paste text into both panes to see a diff.</div></div>
 
-  <div class="footer">Runs entirely in the browser. Nothing is uploaded.</div>
+  <div class="footer">
+    Runs entirely in the browser. Nothing is uploaded.
+    <div data-page-views hidden></div>
+  </div>
 </div>
 
 <script>

@@ -15,7 +15,7 @@ npm run check     # both
 The engine lives in `../_shared` and is shared with every other site in this
 family. `dev.html` links it in place, so open that for local work and there is no
 build step in the loop. `dist/index.html` is the shippable artifact: one file, no
-external requests, works offline.
+external requests but the view counter, works offline.
 
 ## How a day works
 

@@ -818,6 +818,7 @@
   }
   .tail p { font-size: var(--t-aside); color: var(--fg-mid); }
   .tail p + p { margin-top: 11px; }
+  .tail [data-page-views] { grid-column: 1 / -1; font-family: var(--font-mono); font-size: var(--t-micro); letter-spacing: 0.06em; color: var(--fg-dim); }
 
   /* On a phone the wrapped nav ran to three rows and 137px, a sixth of the
      screen given up permanently. The tracks become one scrollable strip and the
@@ -838,6 +839,7 @@
     *, *::before, *::after { transition: none !important; animation: none !important; }
   }
 </style>
+<script src="/views.js" defer></script>
 </head>
 <body>
 
@@ -896,6 +898,7 @@
     <p>The card at the top is chosen from the date, so it holds for the whole day and changes at local midnight. Pressing <em>Another</em> steps forward without committing.</p>
     <p>Unwritten entries never surface as a card. Everything else is equally likely, including the four-step plays, which are longer than a card wants to be but are the ones worth rehearsing.</p>
   </div>
+  <p data-page-views hidden></p>
 </footer>
 
 <dialog class="focus" id="focus" aria-label="Focused entry">

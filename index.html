@@ -68,6 +68,16 @@
   }
   .links a:hover, .links a:focus-visible { color: var(--hall-ink); }
 
+  .tally {
+    flex: none;
+    padding: 20px 22px;
+    border-top: 1px solid var(--hall-line);
+    font-size: 11.5px;
+    letter-spacing: 0.04em;
+    text-align: right;
+    color: var(--hall-dim);
+  }
+
   main {
     flex: 1;
     display: flex;
@@ -480,6 +490,7 @@
     }
   }
 </style>
+<script src="/views.js" defer></script>
 </head>
 <body>
 
@@ -657,6 +668,8 @@
     </span>
   </a>
 </main>
+
+<p class="tally" data-page-views hidden></p>
 
 </body>
 </html>

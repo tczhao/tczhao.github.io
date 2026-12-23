@@ -389,6 +389,7 @@
     color: var(--fg-mid);
   }
   .tail p + p { margin-top: var(--s2); }
+  .tail [data-page-views] { margin-top: var(--s3); font-family: var(--font-mono); font-size: var(--t-micro); letter-spacing: 0.06em; color: var(--fg-dim); }
 
   @media (max-width: 599px) {
     .play { grid-template-columns: 1fr; }
@@ -406,6 +407,7 @@
     .phasenav { position: static; }
   }
 </style>
+<script src="/views.js" defer></script>
 </head>
 <body data-mode="full">
 
@@ -439,6 +441,7 @@
   <h2>The limit</h2>
   <p>None of this works on someone who is simply overloaded. A person with four things due this week and no way to drop any of them does not need a better-worded ask, and pressing one on them converts a capacity problem into a personal one. The fix there is fewer asks or a different owner, and it is a conversation with whoever sets their queue.</p>
   <p>The plays also assume you are right that the work matters. Half the times I have wanted to push harder, the honest answer was that my thing was less important than theirs and I did not want it to be.</p>
+  <p data-page-views hidden></p>
 </footer>
 
 <script>
