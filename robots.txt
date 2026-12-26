@@ -5,4 +5,12 @@ Disallow: /
 User-agent: archive.org_bot
 Disallow: /
 
+# AI crawlers
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: CCBot
+User-agent: Google-Extended
+User-agent: Bytespider
+Disallow: /
+
 Sitemap: https://tianchuzhao.com/sitemap.xml
