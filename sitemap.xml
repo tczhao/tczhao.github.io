@@ -2,7 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://tianchuzhao.com/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://tianchuzhao.com/article/commercial-vs-open-source-llm-code-review-benchmark/</loc>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://tianchuzhao.com/article/a-doorman-for-the-wifi/</loc>

@@ -170,6 +170,34 @@
     aspect-ratio: 308 / 211;
   }
 
+  /* Code review benchmark: one square per serious bug. At rest, the ones Claude
+     Sonnet 5.5 found at low effort. Hovering raises it to xhigh with the skill.
+     The outlined squares are the 36 bugs no setup found, so they never fill. */
+  .row--codereview {
+    --ac: #7db4f5;
+    color: #f0f0f0;
+    background: linear-gradient(180deg, #1c1f24 0%, #0a0b0d 100%);
+  }
+  .row--codereview .desc { color: #b0b4ba; }
+  .row--codereview .row-title {
+    font-family: 'Archivo', system-ui, sans-serif;
+    font-weight: 650;
+    font-stretch: 112%;
+  }
+  .bugwall {
+    display: block;
+    border-radius: 4px;
+    background: #0b0b0b;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.1), 0 16px 34px -18px rgba(0,0,0,0.7);
+  }
+  .w-miss { fill: #333; }
+  .w-never { fill: none; stroke: #666; }
+  .w-found { fill: #3987e5; }
+  .w-gain { opacity: 0; }
+  .w-gain, .w-lost { transition: opacity 0.35s ease calc(var(--r, 0) * 45ms); }
+  .row--codereview:is(:hover,:focus-visible) .w-gain { opacity: 1; }
+  .row--codereview:is(:hover,:focus-visible) .w-lost { opacity: 0; }
+
   /* Home network article: the camera's message leaves the yellow room.
      Hovering sends it to the router, which turns it away. */
   .row--doorman {
@@ -549,7 +577,32 @@
 </header>
 
 <main>
-  <a class="row row--doorman" href="article/a-doorman-for-the-wifi/" style="--i:0">
+  <a class="row row--codereview" href="article/commercial-vs-open-source-llm-code-review-benchmark/" style="--i:0">
+    <span class="copy">
+      <span class="eyebrow">article &middot; ai code review &middot; 219 pull requests</span>
+      <span class="row-title">Commercial vs Open Source LLM Code Review Benchmark</span>
+      <span class="desc">I want to turn my open-source PR reviews into an automated loop, so I benchmarked 26 setups on 219 pull requests to pick the model. The short answer: Claude Sonnet 5.5, or Muse Glimmer 1.5 30B if you already have the hardware.</span>
+      <span class="enter">Enter <span class="arrow">&rarr;</span></span>
+    </span>
+    <span class="scene">
+      <svg class="bugwall" viewBox="0 0 308 211" aria-hidden="true">
+        <path class="w-miss" d="M12 14.2h13.6v13.6h-13.6zM28.9 14.2h13.6v13.6h-13.6zM45.8 14.2h13.6v13.6h-13.6zM62.7 14.2h13.6v13.6h-13.6zM79.6 14.2h13.6v13.6h-13.6zM96.5 14.2h13.6v13.6h-13.6zM113.4 14.2h13.6v13.6h-13.6zM130.3 14.2h13.6v13.6h-13.6zM147.2 14.2h13.6v13.6h-13.6zM164.1 14.2h13.6v13.6h-13.6zM181 14.2h13.6v13.6h-13.6zM197.9 14.2h13.6v13.6h-13.6zM214.8 14.2h13.6v13.6h-13.6zM231.7 14.2h13.6v13.6h-13.6zM248.6 14.2h13.6v13.6h-13.6zM265.5 14.2h13.6v13.6h-13.6zM282.4 14.2h13.6v13.6h-13.6zM12 31.1h13.6v13.6h-13.6zM28.9 31.1h13.6v13.6h-13.6zM45.8 31.1h13.6v13.6h-13.6zM62.7 31.1h13.6v13.6h-13.6zM79.6 31.1h13.6v13.6h-13.6zM96.5 31.1h13.6v13.6h-13.6zM113.4 31.1h13.6v13.6h-13.6zM130.3 31.1h13.6v13.6h-13.6zM147.2 31.1h13.6v13.6h-13.6zM164.1 31.1h13.6v13.6h-13.6zM181 31.1h13.6v13.6h-13.6zM197.9 31.1h13.6v13.6h-13.6zM214.8 31.1h13.6v13.6h-13.6zM231.7 31.1h13.6v13.6h-13.6zM248.6 31.1h13.6v13.6h-13.6zM265.5 31.1h13.6v13.6h-13.6zM282.4 31.1h13.6v13.6h-13.6zM12 48h13.6v13.6h-13.6zM28.9 48h13.6v13.6h-13.6zM45.8 48h13.6v13.6h-13.6zM62.7 48h13.6v13.6h-13.6zM79.6 48h13.6v13.6h-13.6zM96.5 48h13.6v13.6h-13.6zM113.4 48h13.6v13.6h-13.6zM130.3 48h13.6v13.6h-13.6zM147.2 48h13.6v13.6h-13.6zM164.1 48h13.6v13.6h-13.6zM181 48h13.6v13.6h-13.6zM197.9 48h13.6v13.6h-13.6zM214.8 48h13.6v13.6h-13.6zM231.7 48h13.6v13.6h-13.6zM248.6 48h13.6v13.6h-13.6zM265.5 48h13.6v13.6h-13.6zM282.4 48h13.6v13.6h-13.6zM12 64.9h13.6v13.6h-13.6zM28.9 64.9h13.6v13.6h-13.6zM45.8 64.9h13.6v13.6h-13.6zM62.7 64.9h13.6v13.6h-13.6zM79.6 64.9h13.6v13.6h-13.6zM96.5 64.9h13.6v13.6h-13.6zM113.4 64.9h13.6v13.6h-13.6zM130.3 64.9h13.6v13.6h-13.6zM147.2 64.9h13.6v13.6h-13.6zM164.1 64.9h13.6v13.6h-13.6zM181 64.9h13.6v13.6h-13.6zM197.9 64.9h13.6v13.6h-13.6zM214.8 64.9h13.6v13.6h-13.6zM231.7 64.9h13.6v13.6h-13.6zM248.6 64.9h13.6v13.6h-13.6zM265.5 64.9h13.6v13.6h-13.6zM282.4 64.9h13.6v13.6h-13.6zM12 81.8h13.6v13.6h-13.6zM28.9 81.8h13.6v13.6h-13.6zM45.8 81.8h13.6v13.6h-13.6zM62.7 81.8h13.6v13.6h-13.6zM79.6 81.8h13.6v13.6h-13.6zM96.5 81.8h13.6v13.6h-13.6zM113.4 81.8h13.6v13.6h-13.6zM130.3 81.8h13.6v13.6h-13.6zM147.2 81.8h13.6v13.6h-13.6zM164.1 81.8h13.6v13.6h-13.6zM181 81.8h13.6v13.6h-13.6zM197.9 81.8h13.6v13.6h-13.6zM214.8 81.8h13.6v13.6h-13.6zM231.7 81.8h13.6v13.6h-13.6zM248.6 81.8h13.6v13.6h-13.6zM265.5 81.8h13.6v13.6h-13.6zM282.4 81.8h13.6v13.6h-13.6zM12 98.7h13.6v13.6h-13.6zM28.9 98.7h13.6v13.6h-13.6zM45.8 98.7h13.6v13.6h-13.6zM62.7 98.7h13.6v13.6h-13.6zM79.6 98.7h13.6v13.6h-13.6zM96.5 98.7h13.6v13.6h-13.6zM113.4 98.7h13.6v13.6h-13.6zM130.3 98.7h13.6v13.6h-13.6zM147.2 98.7h13.6v13.6h-13.6zM164.1 98.7h13.6v13.6h-13.6zM181 98.7h13.6v13.6h-13.6zM197.9 98.7h13.6v13.6h-13.6zM214.8 98.7h13.6v13.6h-13.6zM231.7 98.7h13.6v13.6h-13.6zM248.6 98.7h13.6v13.6h-13.6zM265.5 98.7h13.6v13.6h-13.6zM282.4 98.7h13.6v13.6h-13.6zM12 115.6h13.6v13.6h-13.6zM28.9 115.6h13.6v13.6h-13.6zM45.8 115.6h13.6v13.6h-13.6zM62.7 115.6h13.6v13.6h-13.6zM79.6 115.6h13.6v13.6h-13.6zM96.5 115.6h13.6v13.6h-13.6zM113.4 115.6h13.6v13.6h-13.6zM130.3 115.6h13.6v13.6h-13.6zM147.2 115.6h13.6v13.6h-13.6zM164.1 115.6h13.6v13.6h-13.6zM181 115.6h13.6v13.6h-13.6zM197.9 115.6h13.6v13.6h-13.6zM214.8 115.6h13.6v13.6h-13.6zM231.7 115.6h13.6v13.6h-13.6zM248.6 115.6h13.6v13.6h-13.6zM265.5 115.6h13.6v13.6h-13.6zM282.4 115.6h13.6v13.6h-13.6zM12 132.5h13.6v13.6h-13.6zM28.9 132.5h13.6v13.6h-13.6zM45.8 132.5h13.6v13.6h-13.6zM62.7 132.5h13.6v13.6h-13.6zM79.6 132.5h13.6v13.6h-13.6zM96.5 132.5h13.6v13.6h-13.6zM113.4 132.5h13.6v13.6h-13.6zM130.3 132.5h13.6v13.6h-13.6zM147.2 132.5h13.6v13.6h-13.6zM164.1 132.5h13.6v13.6h-13.6zM181 132.5h13.6v13.6h-13.6zM197.9 132.5h13.6v13.6h-13.6zM214.8 132.5h13.6v13.6h-13.6zM231.7 132.5h13.6v13.6h-13.6zM248.6 132.5h13.6v13.6h-13.6zM265.5 132.5h13.6v13.6h-13.6zM282.4 132.5h13.6v13.6h-13.6zM12 149.4h13.6v13.6h-13.6zM28.9 149.4h13.6v13.6h-13.6zM45.8 149.4h13.6v13.6h-13.6zM62.7 149.4h13.6v13.6h-13.6zM79.6 149.4h13.6v13.6h-13.6zM96.5 149.4h13.6v13.6h-13.6zM113.4 149.4h13.6v13.6h-13.6z"/>
+        <path class="w-never" d="M130.3 149.4h13.6v13.6h-13.6zM147.2 149.4h13.6v13.6h-13.6zM164.1 149.4h13.6v13.6h-13.6zM181 149.4h13.6v13.6h-13.6zM197.9 149.4h13.6v13.6h-13.6zM214.8 149.4h13.6v13.6h-13.6zM231.7 149.4h13.6v13.6h-13.6zM248.6 149.4h13.6v13.6h-13.6zM265.5 149.4h13.6v13.6h-13.6zM282.4 149.4h13.6v13.6h-13.6zM12 166.3h13.6v13.6h-13.6zM28.9 166.3h13.6v13.6h-13.6zM45.8 166.3h13.6v13.6h-13.6zM62.7 166.3h13.6v13.6h-13.6zM79.6 166.3h13.6v13.6h-13.6zM96.5 166.3h13.6v13.6h-13.6zM113.4 166.3h13.6v13.6h-13.6zM130.3 166.3h13.6v13.6h-13.6zM147.2 166.3h13.6v13.6h-13.6zM164.1 166.3h13.6v13.6h-13.6zM181 166.3h13.6v13.6h-13.6zM197.9 166.3h13.6v13.6h-13.6zM214.8 166.3h13.6v13.6h-13.6zM231.7 166.3h13.6v13.6h-13.6zM248.6 166.3h13.6v13.6h-13.6zM265.5 166.3h13.6v13.6h-13.6zM282.4 166.3h13.6v13.6h-13.6zM12 183.2h13.6v13.6h-13.6zM28.9 183.2h13.6v13.6h-13.6zM45.8 183.2h13.6v13.6h-13.6zM62.7 183.2h13.6v13.6h-13.6zM79.6 183.2h13.6v13.6h-13.6zM96.5 183.2h13.6v13.6h-13.6zM113.4 183.2h13.6v13.6h-13.6zM130.3 183.2h13.6v13.6h-13.6zM147.2 183.2h13.6v13.6h-13.6z"/>
+        <path class="w-found" d="M12 14.2h13.6v13.6h-13.6zM28.9 14.2h13.6v13.6h-13.6zM45.8 14.2h13.6v13.6h-13.6zM62.7 14.2h13.6v13.6h-13.6zM79.6 14.2h13.6v13.6h-13.6zM96.5 14.2h13.6v13.6h-13.6zM113.4 14.2h13.6v13.6h-13.6zM130.3 14.2h13.6v13.6h-13.6zM147.2 14.2h13.6v13.6h-13.6zM181 14.2h13.6v13.6h-13.6zM197.9 14.2h13.6v13.6h-13.6zM214.8 14.2h13.6v13.6h-13.6zM231.7 14.2h13.6v13.6h-13.6zM248.6 14.2h13.6v13.6h-13.6zM265.5 14.2h13.6v13.6h-13.6zM282.4 14.2h13.6v13.6h-13.6zM12 31.1h13.6v13.6h-13.6zM28.9 31.1h13.6v13.6h-13.6zM62.7 31.1h13.6v13.6h-13.6zM79.6 31.1h13.6v13.6h-13.6zM96.5 31.1h13.6v13.6h-13.6zM113.4 31.1h13.6v13.6h-13.6zM130.3 31.1h13.6v13.6h-13.6zM147.2 31.1h13.6v13.6h-13.6zM164.1 31.1h13.6v13.6h-13.6zM181 31.1h13.6v13.6h-13.6zM197.9 31.1h13.6v13.6h-13.6zM214.8 31.1h13.6v13.6h-13.6zM248.6 31.1h13.6v13.6h-13.6zM45.8 48h13.6v13.6h-13.6zM96.5 48h13.6v13.6h-13.6zM147.2 64.9h13.6v13.6h-13.6zM197.9 64.9h13.6v13.6h-13.6zM214.8 64.9h13.6v13.6h-13.6zM282.4 64.9h13.6v13.6h-13.6zM181 81.8h13.6v13.6h-13.6zM28.9 98.7h13.6v13.6h-13.6z"/>
+        <path class="w-found w-lost" d="M12 81.8h13.6v13.6h-13.6zM130.3 81.8h13.6v13.6h-13.6zM214.8 81.8h13.6v13.6h-13.6zM231.7 81.8h13.6v13.6h-13.6zM164.1 98.7h13.6v13.6h-13.6zM282.4 115.6h13.6v13.6h-13.6zM28.9 149.4h13.6v13.6h-13.6z"/>
+        <path class="w-found w-gain" style="--r:0" d="M164.1 14.2h13.6v13.6h-13.6z"/>
+        <path class="w-found w-gain" style="--r:1" d="M45.8 31.1h13.6v13.6h-13.6zM231.7 31.1h13.6v13.6h-13.6zM265.5 31.1h13.6v13.6h-13.6zM282.4 31.1h13.6v13.6h-13.6z"/>
+        <path class="w-found w-gain" style="--r:2" d="M12 48h13.6v13.6h-13.6zM28.9 48h13.6v13.6h-13.6zM62.7 48h13.6v13.6h-13.6zM79.6 48h13.6v13.6h-13.6zM113.4 48h13.6v13.6h-13.6zM130.3 48h13.6v13.6h-13.6zM147.2 48h13.6v13.6h-13.6zM164.1 48h13.6v13.6h-13.6zM181 48h13.6v13.6h-13.6zM214.8 48h13.6v13.6h-13.6zM231.7 48h13.6v13.6h-13.6zM248.6 48h13.6v13.6h-13.6zM265.5 48h13.6v13.6h-13.6zM282.4 48h13.6v13.6h-13.6z"/>
+        <path class="w-found w-gain" style="--r:3" d="M12 64.9h13.6v13.6h-13.6zM28.9 64.9h13.6v13.6h-13.6zM45.8 64.9h13.6v13.6h-13.6zM62.7 64.9h13.6v13.6h-13.6zM96.5 64.9h13.6v13.6h-13.6zM113.4 64.9h13.6v13.6h-13.6zM130.3 64.9h13.6v13.6h-13.6zM164.1 64.9h13.6v13.6h-13.6zM181 64.9h13.6v13.6h-13.6zM231.7 64.9h13.6v13.6h-13.6zM248.6 64.9h13.6v13.6h-13.6zM265.5 64.9h13.6v13.6h-13.6z"/>
+        <path class="w-found w-gain" style="--r:4" d="M28.9 81.8h13.6v13.6h-13.6zM45.8 81.8h13.6v13.6h-13.6zM62.7 81.8h13.6v13.6h-13.6zM79.6 81.8h13.6v13.6h-13.6zM96.5 81.8h13.6v13.6h-13.6zM113.4 81.8h13.6v13.6h-13.6zM147.2 81.8h13.6v13.6h-13.6zM164.1 81.8h13.6v13.6h-13.6zM248.6 81.8h13.6v13.6h-13.6zM265.5 81.8h13.6v13.6h-13.6z"/>
+        <path class="w-found w-gain" style="--r:5" d="M45.8 98.7h13.6v13.6h-13.6zM79.6 98.7h13.6v13.6h-13.6zM96.5 98.7h13.6v13.6h-13.6zM113.4 98.7h13.6v13.6h-13.6zM130.3 98.7h13.6v13.6h-13.6zM147.2 98.7h13.6v13.6h-13.6zM197.9 98.7h13.6v13.6h-13.6zM214.8 98.7h13.6v13.6h-13.6zM248.6 98.7h13.6v13.6h-13.6z"/>
+        <path class="w-found w-gain" style="--r:6" d="M45.8 115.6h13.6v13.6h-13.6zM62.7 115.6h13.6v13.6h-13.6zM79.6 115.6h13.6v13.6h-13.6zM96.5 115.6h13.6v13.6h-13.6zM130.3 115.6h13.6v13.6h-13.6zM147.2 115.6h13.6v13.6h-13.6zM164.1 115.6h13.6v13.6h-13.6zM181 115.6h13.6v13.6h-13.6zM214.8 115.6h13.6v13.6h-13.6zM248.6 115.6h13.6v13.6h-13.6z"/>
+        <path class="w-found w-gain" style="--r:7" d="M79.6 132.5h13.6v13.6h-13.6zM147.2 132.5h13.6v13.6h-13.6zM231.7 132.5h13.6v13.6h-13.6zM248.6 132.5h13.6v13.6h-13.6zM282.4 132.5h13.6v13.6h-13.6z"/>
+      </svg>
+    </span>
+  </a>
+
+  <a class="row row--doorman" href="article/a-doorman-for-the-wifi/" style="--i:1">
     <span class="copy">
       <span class="eyebrow">article &middot; home network &middot; openwrt</span>
       <span class="row-title">A doorman for the Wi-Fi</span>
@@ -575,7 +628,7 @@
     </span>
   </a>
 
-  <a class="row row--undressed" href="article/five-laptops-undressed/" style="--i:1">
+  <a class="row row--undressed" href="article/five-laptops-undressed/" style="--i:2">
     <span class="copy">
       <span class="eyebrow">article &middot; five laptops &middot; 2013 to 2026</span>
       <span class="row-title">Undressed</span>
@@ -594,7 +647,7 @@
     </span>
   </a>
 
-  <a class="row row--hour" href="article/an-hour-on-paper/" style="--i:2">
+  <a class="row row--hour" href="article/an-hour-on-paper/" style="--i:3">
     <span class="copy">
       <span class="eyebrow">article &middot; home garage &middot; from my maintenance log</span>
       <span class="row-title">An hour, on paper</span>
@@ -664,7 +717,7 @@
     </span>
   </a>
 
-  <a class="row row--lumixlut" href="article/lumix-s9-capture-one-lut/" style="--i:3">
+  <a class="row row--lumixlut" href="article/lumix-s9-capture-one-lut/" style="--i:4">
     <span class="copy">
       <span class="eyebrow">article &middot; lumix s9 &middot; capture one in camera</span>
       <span class="row-title">The LUT was perfect. The picture was grey.</span>
@@ -679,7 +732,7 @@
     </span>
   </a>
 
-  <a class="row row--z8icc" href="article/nikon-z8-capture-one-vs-cobalt/" style="--i:4">
+  <a class="row row--z8icc" href="article/nikon-z8-capture-one-vs-cobalt/" style="--i:5">
     <span class="copy">
       <span class="eyebrow">article &middot; nikon z8 &middot; three camera profiles</span>
       <span class="row-title">CaptureOne vs Cobalt: same greys, new greens</span>
@@ -716,7 +769,7 @@
     </span>
   </a>
 
-  <a class="row row--practicum" href="sub/practicum/dist/" style="--i:5">
+  <a class="row row--practicum" href="sub/practicum/dist/" style="--i:6">
     <span class="copy">
       <span class="eyebrow">logbook &middot; management practice &middot; one day at a time</span>
       <span class="row-title">Practicum</span>
