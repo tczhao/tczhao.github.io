@@ -221,6 +221,7 @@ footer p { max-width: 80ch; }
   <h1>Commercial vs Open Source LLM <span class="nb">Code Review</span> Benchmark: <span class="models-line"><span class="nb">Claude Opus 5.5</span> vs <span class="nb">Claude Sonnet 5.5</span> vs <span class="nb">Muse Glimmer 1.5</span> vs <span class="nb">Qwen4 35B A3B</span></span></h1>
   <p class="lede">I want to turn my open-source PR reviews into an automated loop—every new pull request, reviewed by an AI model. The first decision is picking the model.</p>
   <p class="lede">Since "best" could mean most accurate, fastest, or cheapest, I benchmarked 26 setups on the same 219 pull requests to measure all three.</p>
+  <p class="lede"><b>Every scoped problem has a complexity ceiling. Past a certain point, you're just paying for unused intelligence instead of thoroughness.</b></p>
   <p class="lede"><b>Short answer: Claude Sonnet 5.5, or Muse Glimmer 1.5 30B if you already have the hardware.</b> Claude Sonnet 5.5 matched or beat Claude Opus 5.5 at xhigh effort, for less than half the cost.</p>
 
   <figure class="first" id="cost">
@@ -323,16 +324,12 @@ footer p { max-width: 80ch; }
       <li><b>Claude Sonnet 5.6:</b> 70.7 ($0.53)</li>
     </ul>
     <p>So why did I leave them out of my picks? They may have seen the answers. Their <a href="https://platform.claude.com/docs/en/models/overview">training data runs to October 2026</a>, and ReviewBench published its answers on 29 September 2026. My benchmark can't compare them on a level playing field.</p>
-    <h3>Still, they may well be better</h3>
-    <p><a href="https://www.coderabbit.ai/blog/claude-opus-sonnet-5-6-code-review">CodeRabbit's test</a> points in that direction—even if it adds a few caveats:</p>
-    <ul class="points">
-      <li><b>More issues, less effort:</b> Claude Opus 5.6 at low effort found 73.0% of known issues, against 64.5% for Claude Opus 5.5 at xhigh.</li>
-      <li><b>More comments, lower hit rate:</b> The 5.6 models posted more comments overall, and a smaller share matched a known issue.</li>
-    </ul>
+    <p><a href="https://www.coderabbit.ai/blog/claude-opus-sonnet-5-6-code-review">CodeRabbit's test</a> doesn't say what data it used. Going by its metric—the share of known issues found—it's likely a similar benchmark, which would face the same data problem.</p>
   </section>
 
   <section id="pick">
     <h2>Which setup should you use?</h2>
+    <p>Every scoped problem has a complexity ceiling. Past a certain point, you're just paying for unused intelligence instead of thoroughness.</p>
     <div class="wrap"><table>
       <thead><tr><th>If you want</th><th>Use</th><th>Score</th><th>Cost per PR</th></tr></thead>
       <tbody>
