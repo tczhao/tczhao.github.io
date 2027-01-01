@@ -75,7 +75,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 .bar { position: fixed; inset: 0 0 auto; z-index: 20; height: 54px; display: flex; align-items: center; gap: 28px; padding: 0 28px; background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--rule); font-size: 14px; }
 .bar > a { font-weight: 650; font-stretch: 112%; font-size: 16px; white-space: nowrap; }
-.bar nav { display: flex; gap: 18px; flex: 1; }
+.bar nav { display: flex; gap: 18px; flex: 1; min-width: 0; overflow: hidden; -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); }
 .bar nav a { text-decoration: none; color: var(--ink-2); white-space: nowrap; }
 .bar nav a:hover { color: var(--ink); }
 .theme { display: flex; border: 1px solid var(--rule); border-radius: 999px; padding: 2px; }
@@ -174,6 +174,18 @@ td small { font-size: 0.88em; color: var(--ink-2); font-weight: 400; }
 .points li::marker { color: var(--ink-2); }
 .points b { font-weight: 620; }
 #newest h3 { font-size: 20px; line-height: 1.25; margin: 34px 0 10px; }
+#extra h3 { font-size: 20px; line-height: 1.25; margin: 44px 0 12px; }
+#extra h2 + h3 { margin-top: 0; }
+.bymaker { max-width: 1000px; }
+.bymaker th small { display: block; font-weight: 400; }
+.bymaker :is(th, td) { text-align: right; }
+.bymaker :is(th.lead, td:first-child) { text-align: left; white-space: nowrap; }
+.bymaker .m { display: inline-block; min-width: 184px; }
+.bymaker .e { font-weight: 400; color: var(--ink-2); }
+.bymaker th { white-space: nowrap; }
+.bymaker th.lead .e { font-weight: 600; }
+.bymaker th.span { text-align: center; padding-bottom: 6px; }
+.bymaker .split { padding-left: 22px; border-left: 1px solid var(--grid); }
 footer { max-width: 1180px; margin: 0 auto; padding: 26px 28px 56px; border-top: 1px solid var(--rule); font-size: 15px; color: var(--ink-2); }
 footer p { max-width: 80ch; }
 
@@ -199,6 +211,16 @@ footer p { max-width: 80ch; }
   #pick th, #pick td { padding-right: 9px; }
   #pick :is(th, td):last-child { padding-right: 0; }
   #pick code { font-size: 12px; }
+  #extra table { font-size: 14px; }
+  #extra th, #extra td { padding-right: 9px; }
+  #extra :is(th, td):last-child { padding-right: 0; }
+  #extra td:first-child { min-width: 8em; }
+  .bymaker :is(th, td) { padding-right: 7px; }
+  .bymaker .split { padding-left: 8px; }
+  .bymaker .m, .bymaker .e { display: block; min-width: 0; }
+  .bymaker th { white-space: normal; }
+  .bymaker :is(th.all, td:nth-child(2)) { padding-left: 10px; }
+  .bymaker :is(th.lead, td:first-child) { position: sticky; left: 0; z-index: 1; background: var(--surface); box-shadow: inset -1px 0 0 var(--grid); padding-right: 9px; }
 }
 @media (prefers-reduced-motion: reduce) { .wall i { transition: none; } }
 </style>
@@ -213,6 +235,7 @@ footer p { max-width: 80ch; }
     <a href="#newest">Claude 5.6</a>
     <a href="#pick">Which to use</a>
     <a href="#limits">Limits</a>
+    <a href="#extra">Extra analysis</a>
   </nav>
   <div class="theme" role="group" aria-label="Colour theme">
     <button type="button" data-theme-choice="system" aria-pressed="true">Auto</button>
@@ -262,11 +285,11 @@ footer p { max-width: 80ch; }
           <li title="15 pull requests, 7% of 219"><span>JavaScript</span><span><i style="--w: 0.221" aria-hidden="true"></i>15</span></li>
           <li title="51 pull requests, 23% of 219: 14 other languages, and one with none"><span>Other languages</span><span><i style="--w: 0.750" aria-hidden="true"></i>51</span></li>
         </ul></div>
-        <div><h3>Made by an AI agent: at least 59</h3><ul class="tally">
-          <li title="31 pull requests, 14% of 219"><span>Claude Code</span><span><i style="--w: 0.456" aria-hidden="true"></i>31</span></li>
+        <div><h3>Made by an AI agent: at least 58</h3><ul class="tally">
+          <li title="32 pull requests, 15% of 219"><span>Claude Code</span><span><i style="--w: 0.471" aria-hidden="true"></i>32</span></li>
           <li title="14 pull requests, 6% of 219"><span>GitHub Copilot</span><span><i style="--w: 0.206" aria-hidden="true"></i>14</span></li>
           <li title="11 pull requests, 5% of 219"><span>Codex</span><span><i style="--w: 0.162" aria-hidden="true"></i>11</span></li>
-          <li title="3 pull requests, 1% of 219"><span>Other agents</span><span><i style="--w: 0.044" aria-hidden="true"></i>3</span></li>
+          <li title="1 pull request, under 1% of 219"><span>Other agents</span><span><i style="--w: 0.015" aria-hidden="true"></i>1</span></li>
         </ul></div>
       </div>
       <figcaption>Number of pull requests, out of 219. An AI agent is counted only when the bot account that opened the pull request, or a note in its description, says so; the real number may be higher.</figcaption>
@@ -397,6 +420,42 @@ footer p { max-width: 80ch; }
       <li><b>A Claude model was the judge</b>, and most of the reviewers were Claude models too.</li>
       <li><b>Both open models were compressed versions</b>: NVFP4 for Muse Glimmer 1.5 30B and FP8 for Qwen4 35B-A3B. The full-size ones may score differently.</li>
     </ul>
+  </section>
+
+  <section id="extra">
+    <h2>Extra analysis</h2>
+    <h3>Who made the pull requests</h3>
+    <p>This uses the same rule as <a href="#method">How I tested</a>: an agent counts only when the account that opened the pull request, or a note in its description, says so.</p>
+    <div class="wrap"><table>
+      <thead><tr><th>Made by</th><th>Pull requests</th><th>Known issues per PR</th><th>Serious bugs</th><th>Median lines changed</th></tr></thead>
+      <tbody>
+        <tr><td>Claude Code</td><td>32</td><td>14.1</td><td>31</td><td>847</td></tr>
+        <tr><td>GitHub Copilot</td><td>14</td><td>10.9</td><td>4</td><td>114</td></tr>
+        <tr><td>Codex</td><td>11</td><td>7.5</td><td>3</td><td>81</td></tr>
+        <tr><td>Other agents</td><td>1</td><td>12.0</td><td>0</td><td>1,293</td></tr>
+        <tr><td>No agent noted</td><td>161</td><td>11.8</td><td>141</td><td>601</td></tr>
+      </tbody>
+    </table></div>
+    <p>Score on all known issues (F1), by who made the pull request:</p>
+    <div class="wrap"><table class="bymaker">
+      <thead>
+        <tr><th rowspan="2" class="lead"><span class="m">Model</span> <span class="e">Effort</span></th><th rowspan="2" class="all">All PRs <small>219</small></th><th rowspan="2" class="split">Made by an<br>AI agent <small>58 PRs</small></th><th rowspan="2">No agent<br>noted <small>161 PRs</small></th><th rowspan="2">Gap</th><th colspan="3" class="span split">By agent</th></tr>
+        <tr><th class="split">Claude Code <small>32 PRs</small></th><th>GitHub Copilot <small>14 PRs</small></th><th>Codex <small>11 PRs</small></th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="m">Claude Sonnet 5.5</span> <span class="e">xhigh + skill</span></td><td>62.0</td><td class="split">67.7</td><td>59.8</td><td><b>+7.9</b></td><td class="split">65.0</td><td>70.6</td><td>75.4</td></tr>
+        <tr><td><span class="m">Claude Sonnet 5.5</span> <span class="e">xhigh</span></td><td>57.8</td><td class="split">60.7</td><td>56.7</td><td>+4.0</td><td class="split">59.9</td><td>60.5</td><td>64.3</td></tr>
+        <tr><td><span class="m">Claude Opus 5.5</span> <span class="e">xhigh</span></td><td>57.1</td><td class="split">60.7</td><td>55.7</td><td>+5.0</td><td class="split">58.5</td><td>65.9</td><td>63.0</td></tr>
+        <tr><td><span class="m">Claude Sonnet 5.5</span> <span class="e">high</span></td><td>54.4</td><td class="split">57.2</td><td>53.3</td><td>+3.9</td><td class="split">57.1</td><td>56.9</td><td>56.4</td></tr>
+        <tr><td><span class="m">Claude Opus 5.5</span> <span class="e">high</span></td><td>55.0</td><td class="split">58.1</td><td>53.7</td><td>+4.4</td><td class="split">57.0</td><td>56.3</td><td>65.2</td></tr>
+        <tr><td><span class="m">Muse Glimmer 1.5 30B</span> <span class="e">xhigh</span></td><td>50.5</td><td class="split">56.7</td><td>48.0</td><td><b>+8.7</b></td><td class="split">55.0</td><td>53.9</td><td>67.9</td></tr>
+        <tr><td><span class="m">Qwen4 35B-A3B</span> <span class="e">xhigh</span></td><td>50.6</td><td class="split">52.9</td><td>49.7</td><td>+3.2</td><td class="split">51.8</td><td>53.3</td><td>57.6</td></tr>
+        <tr><td><span class="m">Claude Opus 4.8</span> <span class="e">xhigh</span></td><td>36.1</td><td class="split">34.9</td><td>36.5</td><td>−1.6</td><td class="split">32.4</td><td>37.8</td><td>40.6</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">These scores count all 2,591 known issues, not just the 179 serious bugs behind the main score in the rest of the article, so All PRs differs from the scores quoted above. Gap: made by an AI agent minus no agent noted, in points. Bold marks the two gaps whose 95% range stays above zero. GitHub Copilot's and Codex's pull requests have only 4 and 3 serious bugs, too few to score separately.</p>
+    <p><b>Agent-made pull requests generally received slightly better reviews.</b> Nearly every setup scored higher on them—by up to 9 points—with plain Claude Opus 4.8 and the two low-effort skill runs as the only exceptions. The gap is clear for Muse Glimmer 1.5 30B and roughly half of the skill runs, whereas the differences on the other plain-prompt runs could be down to chance. Easier issues do not explain it: the difficulty ratings for known issues are the same across both groups.</p>
+    <p><b>Claude reviewers gained no extra edge on Claude Code's pull requests.</b> On those PRs, Claude Sonnet 5.5 at xhigh led Muse Glimmer 1.5 30B by 4.9 points, down from its 8.7-point lead on PRs with no agent noted. Across agent-made PRs overall, Muse Glimmer 1.5 30B effectively matched Claude Sonnet 5.5 at high (56.7 vs. 57.2).</p>
   </section>
 </main>
 
