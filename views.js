@@ -15,6 +15,12 @@
   // One total per page: count.js would otherwise file /x/?a=1 apart from /x/.
   var path = location.pathname.replace(/index\.html$/, '');
 
+  // A page that moved keeps counting under its first path, so its total carries on.
+  var moved = {
+    '/article/openwrt-home-network-isolation/': '/article/a-doorman-for-the-wifi/'
+  };
+  path = moved[path] || path;
+
   window.goatcounter = { path: path };
   var script = document.createElement('script');
   script.async = true;

@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenWrt home network: keep cameras and guests off your NAS</title>
+<link rel="canonical" href="https://tianchuzhao.com/article/openwrt-home-network-isolation/">
+<meta name="description" content="My most private files used to share one network with my cameras and my visitors' phones, so I set up my router to keep them apart. How it works, and the OpenWrt settings behind it.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Keeping cameras and guests off my NAS with OpenWrt">
+<meta property="og:description" content="My most private files used to share one network with my cameras and my visitors' phones, so I set up my router to keep them apart.">
+<meta property="og:url" content="https://tianchuzhao.com/article/openwrt-home-network-isolation/">
+<meta property="og:image" content="https://tianchuzhao.com/article/openwrt-home-network-isolation/image/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Keeping cameras and guests off my NAS with OpenWrt","description":"My most private files used to share one network with my cameras and my visitors' phones, so I set up my router to keep them apart.","datePublished":"2026-12-25","author":{"@type":"Person","name":"Tianchu Zhao"},"image":"https://tianchuzhao.com/article/openwrt-home-network-isolation/image/og.jpg","mainEntityOfPage":"https://tianchuzhao.com/article/openwrt-home-network-isolation/"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;600;700;800&display=swap">
+<style>
+/* A dollhouse on a lawn. Each network is a room with its own floor colour, the hallway is the router, and the same three colours follow the devices through the photo, the router and the config. */
+:root { color-scheme: light; --lawn: #a5d67f; --ink: #17210f; --guest: #ff9c86; --things: #ffd54a; --priv: #7fb2ff; --hall: #fffdf6; --night: #1b1713; --no: #d3171e; --face: "Gabarito", "Trebuchet MS", sans-serif; --code: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--lawn); color: var(--ink); font: 400 18px/1.5 var(--face); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+p { margin: 0; text-wrap: pretty; } p + p { margin-top: .8em; }
+h1, h2, h3 { margin: 0; font-weight: 800; letter-spacing: -.03em; line-height: .95; text-wrap: balance; }
+h1 { font-size: clamp(46px, 3.9vw, 58px); } h2 { font-size: clamp(38px, 4.8vw, 70px); } h3 { font-size: 28px; line-height: 1.05; letter-spacing: -.02em; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.wrap { max-width: 1360px; margin-inline: auto; padding-inline: clamp(18px, 3vw, 44px); }
+.band { padding-block: clamp(56px, 7.5vw, 112px); }
+.by { display: flex; justify-content: space-between; padding-top: 20px; font-weight: 500; font-size: 16px; } .by a { color: inherit; text-underline-offset: 4px; }
+svg { display: block; width: 100%; height: auto; } svg text { font-family: var(--face); }
+.dev { font-size: 18px; font-weight: 600; fill: var(--ink); text-anchor: middle; paint-order: stroke; stroke: rgba(255, 255, 255, .82); stroke-width: 5px; stroke-linejoin: round; }
+.floor { font-weight: 800; letter-spacing: -.02em; }
+
+.asks { display: grid; gap: 6px; }
+.asks button { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 16px; border: 0; border-radius: 10px; background: #d2eabf; color: inherit; font: 600 17px/1.2 var(--face); text-align: left; cursor: pointer; }
+.asks button:hover { background: #f2f9ec; } .asks button[aria-pressed=true] { background: var(--ink); color: #fff; }
+.asks i { width: 14px; height: 14px; border-radius: 50%; flex: none; border: 2px solid var(--ink); } .asks [aria-pressed=true] i { border-color: #fff; }
+
+.hero { overflow: clip; padding-bottom: 56px; }
+.hero .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: 20px 24px; align-items: start; }
+.copy { position: relative; z-index: 2; padding-top: 34px; } .copy > p { margin-top: 20px; font-size: 20px; line-height: 1.4; } .copy .asks { margin-top: 24px; }
+.scene svg { overflow: visible; }
+.say { position: relative; z-index: 2; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 22px; align-items: center; margin-top: 26px; padding: 20px 26px; background: var(--hall); border-radius: 16px; min-height: 112px; }
+.say b { font-size: clamp(26px, 2.6vw, 38px); font-weight: 800; letter-spacing: -.02em; line-height: 1; } .say.no b { color: var(--no); } .say p { max-width: 74ch; }
+
+.before { background: var(--hall); }
+.before .cols { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 30px 56px; align-items: center; }
+.before h2 + p { margin-top: 20px; }
+
+/* The photo stays dark so the three colours read as light falling on it */
+.rack { background: var(--night); color: #f6efe4; }
+.top { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 22px 56px; align-items: end; }
+.swap { display: inline-flex; gap: 6px; margin: 34px 0 16px; padding: 5px; border-radius: 14px; background: rgba(255, 255, 255, .12); }
+.swap button { min-height: 44px; padding: 8px 18px; border: 0; border-radius: 10px; background: none; color: inherit; font: 600 17px/1.2 var(--face); cursor: pointer; }
+.swap button:hover { background: rgba(255, 255, 255, .12); } .swap button[aria-pressed=true] { background: #f6efe4; color: var(--night); }
+#sorted .cut { transition: transform 1.1s cubic-bezier(.6, 0, .2, 1); } #sorted .cut:nth-of-type(2) { transition-delay: .12s; } #sorted .cut:nth-of-type(3) { transition-delay: .24s; }
+#sorted .tag { transition: opacity .35s .8s; } #sorted .shelf .tag { opacity: 0; transition-delay: 0s; }
+.notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px 44px; margin-top: 34px; } .notes h3 { margin-bottom: 10px; }
+
+/* The router, one layer per step. The figure stays put while the steps go by. */
+.inside .top { align-items: start; margin-bottom: 20px; }
+.build { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 0 48px; }
+.stick { position: sticky; top: 0; height: 100vh; display: grid; place-items: center; align-self: start; } .stick svg { max-height: 96vh; overflow: visible; }
+.lay { transition: transform .7s cubic-bezier(.3, 1.2, .5, 1), opacity .35s; } .lay.up { transform: translateY(-70px); opacity: 0; } .ghost { transition: opacity .4s; } .ghost.off { opacity: 0; }
+.steps { list-style: none; margin: 0; padding: 16vh 0 22vh; display: grid; gap: 30vh; }
+.steps li { background: var(--hall); border-radius: 18px; padding: 26px 28px 28px; }
+.steps h3 { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+.steps h3 i { font-style: normal; font-size: 22px; line-height: 1; width: 42px; height: 42px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: #fff; letter-spacing: 0; }
+.mini { display: none; }
+code { font-family: var(--code); font-size: .86em; font-weight: 600; background: rgba(23, 33, 15, .09); padding: .1em .35em; border-radius: 5px; white-space: nowrap; }
+pre { margin: 18px 0 0; padding: 16px 18px; overflow-x: auto; border-radius: 10px; background: var(--ink); color: #dbe5d2; font: 14px/1.55 var(--code); } pre + p { margin-top: 18px; }
+pre u { text-decoration: none; color: #93a586; } pre .g { color: var(--guest); } pre .t { color: var(--things); } pre .p { color: #9cc4ff; }
+.list { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 5px; } .steps .list li, .list li { padding: 0; border-radius: 10px; background: none; display: grid; grid-template-columns: 1fr 40px 1fr; align-items: center; gap: 5px; font-weight: 700; }
+.list span { padding: 8px 14px; border-radius: 9px; } .list svg { width: 30px; justify-self: center; }
+.fg { background: var(--guest); } .ft { background: var(--things); } .fp { background: var(--priv); } .fn { background: #5e666d; color: #fff; }
+#last .asks { margin-top: 16px; } #last .asks button { background: rgba(23, 33, 15, .08); } #last .asks button:hover { background: rgba(23, 33, 15, .16); } #last .asks button[aria-pressed=true] { background: var(--ink); }
+#verdict { margin-top: 18px; min-height: 128px; } #verdict b { display: block; font-size: 28px; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; margin-bottom: 6px; } #verdict.no b { color: var(--no); }
+
+.limits { background: var(--hall); }
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px 40px; margin-top: 40px; } .three h3 { margin: 16px 0 10px; }
+
+.home { background: var(--ink); color: #f1f6ea; }
+.home .top { align-items: start; } .home .tips p + p { margin-top: 1em; } .home code { background: rgba(255, 255, 255, .16); }
+.doors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 44px; color: var(--ink); }
+.doors > div { padding: 22px 24px 26px; border-radius: 16px; } .doors ul { list-style: none; margin: 18px 0 0; padding: 0; } .doors li { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px; align-items: center; padding: 10px 0; border-top: 2px solid rgba(23, 33, 15, .22); font-weight: 600; }
+.doors svg { width: 34px; height: 34px; }
+footer { background: var(--ink); color: #b9c6ad; padding-bottom: 60px; font-size: 16px; }
+
+/* Wide screens: the answer sits beside the buttons, in the picture's column, so a click and its result share the screen. */
+@media (min-width: 1001px) { .say { min-height: 122px; margin: -122px 0 0 calc((100% - 24px) / 3.4 + 24px); } }
+@media (max-width: 1000px) {
+  .hero .cols, .before .cols, .top, .build { grid-template-columns: minmax(0, 1fr); }
+  .copy { display: contents; } .copy h1 { padding-top: 26px; } .copy > p { margin: 0; } .scene { order: 3; } .hero .scene { margin-top: 10px; overflow-y: clip; } .copy .asks { order: 4; margin: -20px 0 0; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stick { display: none; } .mini { display: block; max-width: 560px; margin: 0 auto 18px; } .mini .dev { font-size: 28px !important; stroke-width: 7px; } .steps { padding: 20px 0 0; gap: 18px; }
+}
+@media (max-width: 820px) { .notes, .three, .doors { grid-template-columns: minmax(0, 1fr); } .three > div { max-width: 460px; } }
+@media (max-width: 640px) {
+  .scene .dev { display: none; } .house .dev.on { display: block; font-size: 36px; stroke-width: 9px; }
+  .copy .asks { grid-template-columns: minmax(0, 1fr); } .say { grid-template-columns: minmax(0, 1fr); } .steps li { padding: 20px 18px 22px; } pre { margin-inline: -6px; padding: 14px; font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+<script src="/views.js" defer></script>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <div class="by"><a href="/">Tianchu Zhao</a><span>December 2026</span></div>
+  <div class="cols">
+    <div class="copy">
+      <h1>Keeping cameras and guests off my NAS with OpenWrt</h1>
+      <p>My most private files are on a NAS at home. It used to share one network with my cameras and my visitors' phones, so I set up my router to keep them apart. Now each has its own room, and the router stands in the hallway like a doorman and checks whatever tries to cross. Send something and see.</p>
+      <div class="asks" id="asks" role="group" aria-label="Send a message through the house"></div>
+    </div>
+    <div class="scene house" id="scene"></div>
+  </div>
+  <div class="say" id="say" aria-live="polite"><b></b><p></p></div>
+</div></header>
+
+<main>
+<section class="band before"><div class="wrap cols">
+  <div class="scene" id="open"></div>
+  <div><h2>Before: one big room</h2>
+    <p>This is how most homes start. Nine devices on one Wi-Fi name make 36 possible pairs, and nobody checks any of them. The camera can knock on the NAS all night.</p>
+    <p>Most cameras never would. But they run software you can't inspect, and some stop getting updates long before they stop working. The walls are for the day one of them is broken into.</p></div>
+</div></section>
+
+<section class="band rack"><div class="wrap">
+  <div class="top"><h2>Same shelf, different rooms</h2>
+    <p>This is my rack. The white box is the camera recorder. The DGX Spark sits a few centimetres to its right, and the NAS is on the shelf below. None of that matters to the router. It goes by which Wi-Fi name or cable socket each one uses.</p></div>
+  <div class="swap" id="swap" role="group" aria-label="Sort the devices"><button type="button" aria-pressed="false">On the shelf</button><button type="button" aria-pressed="true">On the network</button></div>
+  <div id="sorted"></div>
+  <div class="notes">
+    <div><h3>The recorder goes with the cameras</h3><p>It has to hear from them all day, and it's the same kind of box: closed software from a camera company. If one of them is broken into, I want them all on the far side of a wall from my files.</p></div>
+    <div><h3>The NAS and the Spark are Private</h3><p>They share one socket on the router, through a small switch. Anything plugged into that switch becomes Private too. So the recorder needs a socket of its own, even though the switch is closer.</p></div>
+    <div><h3>The big black box has no room</h3><p>That's a battery for power cuts, on the lower left. It isn't on the network, so there's nothing to sort.</p></div>
+  </div>
+</div></section>
+
+<section class="band inside"><div class="wrap">
+  <div class="top"><h2>Inside the doorman</h2>
+    <p>That was the idea. Here's what it's made of. My router runs OpenWrt, and a room is four settings stacked on top of each other. Follow one message up through them: the camera, trying to reach the NAS.</p></div>
+  <div class="build">
+    <div class="stick" id="stick"></div>
+    <ol class="steps" id="steps">
+      <li><div class="mini"></div><h3><i>1</i>A name or a socket</h3>
+        <p>A device picks its room the moment it connects. The camera joins the Wi-Fi name <code>things</code>. The recorder has a cable, and socket 3 belongs to Things as well. Sockets 1 and 2 stay with Private.</p>
+<pre><u># /etc/config/wireless</u>
+config wifi-iface
+  option device 'radio1'
+  option mode 'ap'
+  option ssid '<span class="t">things</span>'
+  option network '<span class="t">things</span>'
+  option encryption 'psk2'
+  option key '…'</pre></li>
+      <li><div class="mini"></div><h3><i>2</i>A switch of its own</h3>
+        <p>Behind each name is a bridge, which is a switch made of software. Devices on the same bridge talk directly and nobody checks. There are three bridges, and nothing joins them. Those are the walls.</p>
+<pre><u># /etc/config/network</u>
+config device
+  option type 'bridge'
+  option name '<span class="t">br-things</span>'
+  list ports 'lan3'</pre>
+        <p>Private is the network OpenWrt came with, which it calls <code>lan</code>. Its bridge starts out holding every socket, so take <code>lan3</code> out of <code>br-lan</code> first.</p></li>
+      <li><div class="mini"></div><h3><i>3</i>A range of numbers</h3>
+        <p>Every device is handed an address from its own room's range. The camera is 10.0.20.something. The NAS is 10.0.30.something, which isn't local, so the camera has to give its message to the router.</p>
+        <p>It could lie and give itself a Private number. That gets it nowhere, because it's still on the Things bridge.</p>
+<pre><u># /etc/config/network</u>
+config interface '<span class="t">things</span>'
+  option device '<span class="t">br-things</span>'
+  option proto 'static'
+  list ipaddr '<span class="t">10.0.20.1/24</span>'
+
+<u># /etc/config/dhcp</u>
+config dhcp '<span class="t">things</span>'
+  option interface '<span class="t">things</span>'
+  option start '100'
+  option limit '150'
+  option leasetime '12h'
+  option dhcpv4 'server'</pre></li>
+      <li><div class="mini"></div><h3><i>4</i>The doorman's list</h3>
+        <p>The top layer is the hallway. This is the firewall, and it keeps a list of which room may start a conversation with which. There's no line from Things to Private, so the camera's message stops here. The whole list is four lines long.</p>
+        <ul class="list"><li><span class="fg">Guest</span><svg viewBox="0 0 40 20" role="img" aria-label="to"><path d="M3 10H34M25 2l9 8-9 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="fn">Internet</span></li><li><span class="ft">Things</span><svg viewBox="0 0 40 20" role="img" aria-label="to"><path d="M3 10H34M25 2l9 8-9 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="fn">Internet</span></li><li><span class="fp">Private</span><svg viewBox="0 0 40 20" role="img" aria-label="to"><path d="M3 10H34M25 2l9 8-9 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="fn">Internet</span></li><li><span class="fp">Private</span><svg viewBox="0 0 40 20" role="img" aria-label="to"><path d="M3 10H34M25 2l9 8-9 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ft">Things</span></li></ul>
+<pre><u># /etc/config/firewall</u>
+config zone
+  option name '<span class="t">things</span>'
+  list network '<span class="t">things</span>'
+  option input 'REJECT'
+  option output 'ACCEPT'
+  option forward 'REJECT'
+
+config forwarding
+  option src '<span class="t">things</span>'
+  option dest 'wan'
+
+config forwarding
+  option src '<span class="p">lan</span>'
+  option dest '<span class="t">things</span>'</pre>
+        <p><code>input 'REJECT'</code> also shuts Things out of the router's own settings page. It needs two exceptions, so devices can still ask for an address and look up names.</p>
+<pre>config rule
+  option name 'Things-DHCP'
+  option src '<span class="t">things</span>'
+  option proto 'udp'
+  option dest_port '67'
+  option target 'ACCEPT'
+
+config rule
+  option name 'Things-DNS'
+  option src '<span class="t">things</span>'
+  list proto 'tcp'
+  list proto 'udp'
+  option dest_port '53'
+  option target 'ACCEPT'</pre>
+        <p>Guest is the same again with its own name and numbers, without the forwarding from Private. Its Wi-Fi gets one extra line, <code>option isolate '1'</code>, which keeps visitors on the same band from reaching each other's devices.</p></li>
+      <li><div class="mini"></div><h3><i>5</i>The way back</h3>
+        <p>My laptop can open the camera, because Private to Things is on the list. The picture coming back isn't on the list, and doesn't need to be. The firewall remembers who started the conversation and lets the replies through.</p>
+        <p>There's nothing to configure for this one. The camera can answer, and it still can't call.</p></li>
+      <li id="last"><div class="mini"></div><h3>Now send your own</h3>
+        <p>The same six messages as in the house, seen from inside the router.</p>
+        <div class="asks" id="asks2" role="group" aria-label="Send a message through the router"></div>
+        <div id="verdict" aria-live="polite"><b></b><p></p></div></li>
+    </ol>
+  </div>
+</div></section>
+
+<section class="band limits"><div class="wrap">
+  <h2>What the walls don't stop</h2>
+  <div class="three">
+    <div><div id="lim1"></div><h3>Trouble between roommates</h3><p>If my laptop catches something, the NAS is in the same room and the doorman never sees it. The NAS still needs its own passwords, its own updates, and a copy of the files somewhere else.</p></div>
+    <div><div id="lim2"></div><h3>The camera maker's cloud</h3><p>Things can reach the internet, so the footage may too. Whoever has the login to the camera app can watch without ever touching my Wi-Fi. That login needs a second step.</p></div>
+    <div><div id="lim3"></div><h3>A bad doorman</h3><p>All of this rests on one box. If someone gets into the router, they can rewrite the list. It needs updates and a long password more than anything else in the house.</p></div>
+  </div>
+</div></section>
+
+<section class="band home"><div class="wrap">
+  <div class="top"><h2>If you do this at home</h2>
+    <div class="tips"><p><b>Move yourself, not the cameras.</b> I kept the old Wi-Fi name and password for the gadgets and moved that name into the new room. My own devices got the new name. That meant typing one password on a laptop and a phone, and no camera had to be set up again.</p>
+      <p><b>Keep a cable nearby.</b> You're editing the Wi-Fi you're connected through. Save a backup of the router's settings first, and plug into a Private socket if you get locked out.</p>
+      <p><b>Then try the doors.</b> Join each network with a laptop and test it. Use the devices' addresses, because a name that won't look up can pass for a closed door.</p></div></div>
+  <div class="doors" id="doors"></div>
+</div></section>
+</main>
+<footer><div class="wrap"><p>The addresses and Wi-Fi names here are examples.</p><p data-page-views hidden></p></div></footer>
+
+<script>
+{
+// ---------- Isometric kit, shared by the house, the router and the small scenes ----------
+const dim = (c, k) => { const n = parseInt(c.slice(1), 16); return `rgb(${[n >> 16, n >> 8 & 255, n & 255].map((v) => Math.round(v * k)).join()})`; };
+function kit(K, OX, OY) {
+  const C = .866 * K, S = .5 * K, Z = .84 * K;
+  const P = (x, y, z = 0) => [OX + (x - y) * C, OY + (x + y) * S - z * Z];
+  const pts = (a) => a.map((p) => P(...p).map((n) => n.toFixed(1)).join()).join(" ");
+  const poly = (a, fill, more = "") => `<polygon points="${pts(a)}" fill="${fill}" ${more}/>`;
+  const flat = (x, y, w, d, fill, z = 0) => poly([[x, y, z], [x + w, y, z], [x + w, y + d, z], [x, y + d, z]], fill);
+  const shadow = (x, y, w, d, h, z = 0) => { const a = h * .55, b = h * .2; return poly([[x + w, y, z], [x + w + a, y + b, z], [x + w + a, y + d + b, z], [x + a, y + d + b, z], [x, y + d, z]], "rgba(20,30,10,.16)"); };
+  // Light comes from the upper left: top brightest, left face next, right face darkest
+  const box = (x, y, z, w, d, h, c, sh) => (sh ? shadow(x, y, w, d, h, z) : "")
+    + poly([[x, y + d, z + h], [x + w, y + d, z + h], [x + w, y + d, z], [x, y + d, z]], dim(c, .88))
+    + poly([[x + w, y, z + h], [x + w, y + d, z + h], [x + w, y + d, z], [x + w, y, z]], dim(c, .7))
+    + poly([[x, y, z + h], [x + w, y, z + h], [x + w, y + d, z + h], [x, y + d, z + h]], c);
+  const face = (x, y, z, w, h, fill) => poly([[x, y, z + h], [x + w, y, z + h], [x + w, y, z], [x, y, z]], fill);
+  const lie = (t, x, y, size, fill, z = 0) => { const [a, b] = P(x, y, z); return `<text class="floor" transform="matrix(.866 .5 -.866 .5 ${a.toFixed(1)} ${b.toFixed(1)})" font-size="${size}" fill="${fill}">${t}</text>`; };
+  const label = (t, x, y, z, id = "") => { const [a, b] = P(x, y, z); return `<text class="dev" data-d="${id}" x="${a.toFixed(1)}" y="${b.toFixed(1)}">${t}</text>`; };
+  const tree = (x, y, r) => { const [a, b] = P(x, y); return `<ellipse cx="${a + r * .5}" cy="${b + 4}" rx="${r}" ry="${r * .42}" fill="rgba(20,50,10,.18)"/><rect x="${a - 4}" y="${b - r}" width="8" height="${r}" fill="#7a5330"/><circle cx="${a}" cy="${b - r * 1.5}" r="${r}" fill="#4f9a3d"/><path d="M${a - r * .5} ${b - r * 2.36}A${r} ${r} 0 1 0 ${a + r * .9} ${b - r * 1.05}A${r * 1.15} ${r * 1.15} 0 0 1 ${a - r * .5} ${b - r * 2.36}Z" fill="#3c8231" transform="rotate(180 ${a} ${b - r * 1.5})"/>`; };
+  // Devices, each placed by its back corner
+  const laptop = (x, y, z, scr = "#dff3ff", sh) => box(x, y, z, .85, .55, .05, "#6b7280", sh) + box(x, y - .06, z + .05, .85, .06, .52, "#3a3f47") + face(x + .05, y, z + .1, .75, .42, scr);
+  const phone = (x, y, z) => box(x, y, z, .3, .55, .05, "#22262b") + flat(x + .04, y + .04, .22, .47, "#dff3ff", z + .05);
+  const camera = (x, y) => box(x + .25, y + .28, 0, .14, .14, 1.15, "#8b929a", 1) + box(x, y, 1.15, .62, .66, .42, "#ffffff") + (() => { const [a, b] = P(x + .31, y + .66, 1.36), r = K / 42; return `<ellipse cx="${a}" cy="${b}" rx="${7 * r}" ry="${8 * r}" fill="#17191c"/><circle cx="${a - 2 * r}" cy="${b - 2 * r}" r="${2 * r}" fill="#fff"/>`; })();
+  const recorder = (x, y, z, sh) => box(x, y, z, 1.25, .62, .27, "#ffffff", sh) + face(x + .07, y + .62, z + .06, 1.11, .16, "#33383f") + face(x + .48, y + .62, z + .04, .29, .15, "#eceae4");
+  const nas = (x, y, z = 0) => box(x, y, z, 1.15, 1, .95, "#343a42", 1) + [0, 1, 2, 3].map((i) => face(x + .08 + i * .265, y + 1, z + .16, .22, .68, "#0f1215") + face(x + .14 + i * .265, y + 1, z + .72, .1, .05, "#7cf29a")).join("");
+  const spark = (x, y, z) => box(x, y, z, .8, .8, .27, "#dcbc78") + face(x + .04, y + .8, z + .04, .72, .19, "#a98338");
+  const purifier = (x, y) => box(x, y, 0, .72, .72, 1.05, "#ffffff", 1) + [.2, .36, .52, .68].map((z) => face(x + .08, y + .72, z, .56, .07, "#9aa2aa")).join("");
+  const table = (x, y, w, d) => flat(x + .1, y + .25, w + .2, d - .05, "rgba(20,30,10,.16)") + [[x + .1, y + .1], [x + w - .3, y + .1], [x + .1, y + d - .2], [x + w - .3, y + d - .2]].map(([a, b]) => box(a, b, 0, .12, .12, .62, "#a9743f")).join("") + box(x, y, .62, w, d, .09, "#e2ad6c");
+  const router = (x, y, z = 0) => box(x, y, z, 1.3, .55, .6, "#ffffff", 1) + [.32, .55, .78, 1].map((d) => { const p = P(x + d, y + .12, z + .7), q = P(x + d, y + .12, z + 1.35); return `<path d="M${p}L${q}" stroke="#17191c" stroke-width="${K / 8.4}" stroke-linecap="round"/>`; }).join("") + box(x + .2, y + .07, z + .6, .92, .38, .14, "#2a2e33");
+  return { K, P, poly, flat, shadow, box, face, lie, label, tree, laptop, phone, camera, recorder, nas, spark, purifier, table, router };
+}
+const $ = (id) => document.getElementById(id), still = matchMedia("(prefers-reduced-motion: reduce)"), small = matchMedia("(max-width: 1000px)");
+const HUE = { guest: "#ff6a4c", things: "#f0b400", priv: "#2f74e8", net: "#4b5560" }, W = "#fffaf0", lo = .42;
+const cross = (r) => `<circle r="${r}" fill="#d3171e" stroke="#fff" stroke-width="${r * .21}"/><path d="M${-r * .37} ${-r * .37}L${r * .37} ${r * .37}M${r * .37} ${-r * .37}L${-r * .37} ${r * .37}" stroke="#fff" stroke-width="${r * .27}" stroke-linecap="round"/>`;
+const letter = (r, hue) => `<circle r="${r}" fill="${hue}" stroke="#fff" stroke-width="${r * .27}"/><path d="M${-r * .47} ${-r * .3}h${r * .94}v${r * .6}h${-r * .94}zl${r * .47} ${r * .37} ${r * .47} ${-r * .37}" fill="none" stroke="#fff" stroke-width="${r * .14}" stroke-linejoin="round"/>`;
+
+// ---------- The house ----------
+const h = kit(42, 392, 96);
+// Where a messenger stands beside each device, on the floor
+const AT = { gphone: [2, 2.35], glap: [4.8, 1.75], cam: [7.1, 1.6], rec: [8.95, 1.6], air: [10.9, 1.95], nas: [1.6, 8.1], spark: [5.6, 8.5], lap: [6.9, 8.5], phone: [8.1, 8.5], net: [15.2, 5] };
+const ROOM = { gphone: "guest", glap: "guest", cam: "things", rec: "things", air: "things", nas: "priv", spark: "priv", lap: "priv", phone: "priv", net: "net" };
+const DOOR = { guest: [[4.6, 3.1], [4.6, 5.1]], things: [[9.2, 3.1], [9.2, 5.1]], priv: [[3.2, 8.5], [3.2, 5.1]], net: [[12.6, 5.1]] }, DESK = [7, 5.1];
+const furn = {
+  guest: () => h.box(.5, .4, 0, 2.7, 1.5, .38, "#ffffff", 1) + h.box(.6, .6, .38, .6, 1.1, .14, "#ffe3dc") + h.box(1.5, .38, .38, 1.72, 1.54, .07, "#e9573f") + h.box(1.9, .95, .45, .55, .3, .05, "#22262b") + h.flat(1.94, .99, .47, .22, "#bfe6ff", .5)
+    + h.box(4.2, .4, 0, 1.3, .95, .55, "#ffffff", 1) + h.laptop(4.4, .7, .55, "#bfe6ff"),
+  things: () => h.camera(6.75, .62) + h.box(8.2, .4, 0, 1.45, .8, .5, "#c98f55", 1) + h.recorder(8.3, .5, .5) + h.purifier(10.85, .75),
+  priv: () => h.nas(.8, 6.7) + h.table(4.8, 6.65, 4.2, 1.35) + h.spark(5.15, 6.95, .71) + h.laptop(6.45, 7.1, .71) + h.phone(7.85, 7.2, .71),
+};
+const names = () => h.label("Visitor's phone", 1.7, .6, 1.05, "gphone") + h.label("Visitor's laptop", 4.8, .3, 1.55, "glap") + h.label("Camera", 7.05, .8, 1.95, "cam") + h.label("Recorder", 8.95, .5, 1.2, "rec") + h.label("Air purifier", 11.15, .95, 1.42, "air")
+  + h.label("NAS", 1.35, 7, 1.35, "nas") + h.label("DGX Spark", 5.35, 7, 1.5, "spark") + h.label("Laptop", 6.9, 7, 1.75, "lap") + h.label("Phone", 8.5, 7.05, 1.12, "phone");
+const wallY = (y, gaps) => { let x = 0, s = ""; for (const [a, b] of [...gaps, [12, 12]]) { if (a > x) s += h.box(x, y - .08, 0, a - x, .16, lo, W); x = b; } return s; };
+function house(open) {
+  const back = h.box(-.2, -.2, 0, .2, 10.4, 1.5, W) + h.box(0, -.2, 0, 12.2, .2, 1.5, W);
+  const front = h.box(0, 10, 0, 12.2, .2, lo, W) + h.box(12, 0, 0, .2, 4.4, lo, W) + h.box(12, 5.8, 0, .2, 4.2, lo, W);
+  if (open) {
+    const k = Object.keys(AT).filter((n) => n !== "net"), lines = [];
+    k.forEach((a, i) => k.slice(i + 1).forEach((b) => lines.push(`<path d="M${h.P(...AT[a])}L${h.P(...AT[b])}"/>`)));
+    return h.shadow(-.2, -.2, 12.4, 10.4, 1.6) + h.flat(0, 0, 12, 10, "#e4e1d8") + back + furn.guest() + furn.things() + `<g stroke="#d3171e" stroke-width="2" opacity=".55">${lines.join("")}</g>` + furn.priv() + k.map((a) => { const [x, y] = h.P(...AT[a]); return `<circle cx="${x}" cy="${y}" r="6" fill="#d3171e"/>`; }).join("") + front + names();
+  }
+  const [a, b] = h.P(15.75, 9.1);
+  return h.flat(14, -40, 2.5, 90, "#6d7379") + [...Array(24)].map((_, i) => -22 + i * 2.2).filter((y) => y < 3 || y > 9.4).map((y) => h.flat(15.18, y, .1, 1.1, "#e9ecef")).join("") + h.flat(12, 4.4, 2, 1.4, "#e8dfcb") + h.shadow(-.2, -.2, 12.4, 10.4, 1.6)
+    + h.tree(2, -3.2, 34) + h.tree(4.6, -2.4, 24) + h.tree(-3, 4, 30)
+    + h.flat(0, 0, 6, 4, "#ff9c86") + h.flat(6, 0, 6, 4, "#ffd54a") + h.flat(0, 4, 12, 2, "#fffdf6") + h.flat(0, 6, 12, 4, "#7fb2ff")
+    + h.lie("Guest", .45, 3.2, 38, "#8c2a17") + h.lie("Things", 6.4, 3.2, 38, "#7a5600") + h.lie("Private", .5, 9.55, 46, "#0f3a86")
+    + back + furn.guest() + h.box(5.92, 0, 0, .16, 4, lo, W) + furn.things() + wallY(4, [[4, 5.2], [8.6, 9.8]]) + h.router(6.4, 4.2) + wallY(6, [[2.6, 3.8]]) + furn.priv() + front
+    + `<text class="floor" transform="matrix(.866 -.5 .866 .5 ${a} ${b})" font-size="46" fill="#fff">Internet</text>` + h.tree(13.1, 1.4, 22);
+}
+$("scene").innerHTML = `<svg viewBox="14 40 880 560" role="img" aria-label="A cutaway house with a guest room, a room for cameras and gadgets, and a private room. All three open only onto a hallway where the router stands, and the hallway leads to the street, which is the internet.">${house(false)}<g id="trip"></g><g pointer-events="none">${names()}${h.label("Router", 7.05, 4.3, 1.62)}</g></svg>`;
+$("open").innerHTML = `<svg viewBox="0 50 860 500" role="img" aria-label="The same house with no inside walls. Lines join every device to every other device.">${house(true)}</svg>`;
+
+// Stacked layouts cut the street off below the house, so show enough of it to read its name
+const frame = () => $("scene").firstElementChild.setAttribute("viewBox", small.matches ? "14 6 880 652" : "14 40 880 560"); frame(); small.addEventListener("change", frame);
+
+// ---------- The six messages: what the doorman says, then what the router does ----------
+const ASK = [
+  ["cam", "nas", "Camera to NAS", false, "Turned away", "The camera's message has to leave its room to go anywhere, so it reaches the doorman. Nothing on the list lets Things into Private.", "Stopped at layer 4", "The camera and the NAS are on different bridges, so the message goes all the way up. The firewall has no line from Things to Private."],
+  ["lap", "cam", "Laptop to camera", true, "Let through", "Private may visit Things. The doorman also remembers that the laptop asked, so the camera's picture is let back in. The camera could never have started that conversation itself.", "Up, across and down", "Private to Things is on the list. The reply takes the same route back."],
+  ["cam", "net", "Camera to internet", true, "Let through", "All three rooms may use the front door, so the camera's app keeps working when I'm out.", "Up and out", "Things to Internet is on the list."],
+  ["cam", "rec", "Camera to recorder", true, "Never asked", "They're in the same room, so the footage doesn't pass the doorman at all. That's one reason the recorder lives with the cameras and not with my files.", "Never leaves layer 2", "Both are on br-things, one by Wi-Fi and one by cable. The bridge passes it straight across and the firewall never sees it."],
+  ["gphone", "cam", "Visitor to camera", false, "Turned away", "Guests can go out to the street and nowhere else. They can't even open the doorman's own settings.", "Stopped at layer 4", "Guest has one line on the list, and it goes to the internet."],
+  ["net", "nas", "Internet to NAS", false, "Turned away", "Nobody inside asked for this, so it stops at the front desk. That's true of everything that turns up from the street uninvited.", "Stopped at layer 4", "Every line on that edge points outwards. Only replies come in."],
+];
+const route = (a, b, ok) => {
+  const A = ROOM[a], B = ROOM[b], lane = (r) => r === "priv" ? 8.65 : 2.2;
+  if (A === B) return [AT[a], [AT[a][0], lane(A)], [AT[b][0], lane(A)], AT[b]];
+  const out = (r, d) => { const s = DOOR[r].map((p) => p.slice()); if (r !== "net") { s[0][1] = lane(r); s.unshift([AT[d][0], lane(r)]); } return s; };
+  const there = [AT[a], ...out(A, a), DESK]; return ok ? [...there, ...out(B, b).reverse(), AT[b]] : there; };
+const buttons = (el, pick) => { el.innerHTML = ASK.map(([a, , t]) => `<button type="button" aria-pressed="false"><i style="background:${HUE[ROOM[a]]}"></i>${t}</button>`).join(""); el.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) pick([...el.children].indexOf(b)); }); };
+const press = (el, i) => [...el.children].forEach((x, j) => x.setAttribute("aria-pressed", i === j));
+const speak = (el, cls, ok, head, why) => { el.className = cls + (ok ? "" : " no"); el.children[0].textContent = head; el.children[1].textContent = why; };
+
+// Draws a route in a group and moves the letter along it. Shared by the house and the router.
+function trail(g, line, hue, R) {
+  const d = "M" + line.map((p) => p.map((n) => n.toFixed(1))).join("L");
+  g.innerHTML = `<path d="${d}" fill="none" stroke="#fff" stroke-width="${R * .74}" stroke-linejoin="round" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${hue}" stroke-width="${R * .4}" stroke-linejoin="round" stroke-linecap="round"/><g>${letter(R, hue)}</g><g opacity="0">${cross(R * 1.27)}</g>`;
+  const [halo, ink, msg, stop] = g.children, len = ink.getTotalLength();
+  return { len, stop: (on) => stop.setAttribute("opacity", on ? 1 : 0), put(at, drawn = at) { const p = ink.getPointAtLength(at), m = `translate(${p.x.toFixed(1)} ${(p.y - R * .4).toFixed(1)})`; msg.setAttribute("transform", m); stop.setAttribute("transform", m); for (const e of [ink, halo]) { e.style.strokeDasharray = len; e.style.strokeDashoffset = len - drawn; } } };
+}
+const glide = (ms, f, done, live) => { if (!ms || still.matches) { f(1); return done && done(); } const t0 = performance.now(), step = (t) => { if (!live()) return; const k = Math.min(1, Math.max(0, (t - t0) / ms)); f(k); if (k < 1) requestAnimationFrame(step); else if (done) done(); }; requestAnimationFrame(step); };
+
+let run = 0;
+function send(i, instant) {
+  const [a, b, , ok, head, why] = ASK[i], me = ++run, live = () => me === run, t = trail($("trip"), route(a, b, ok).map((p) => h.P(...p)), HUE[ROOM[a]], 15), ms = instant ? 0 : 500 + t.len * 2.1;
+  press($("asks"), i); speak($("say"), "say", ok, head, why);
+  document.querySelectorAll("#scene .dev").forEach((e) => e.classList.toggle("on", e.dataset.d === a || e.dataset.d === b));
+  glide(ms, (k) => t.put(t.len * k), () => { if (!ok) return t.stop(true); if (ms && ROOM[a] !== ROOM[b] && !still.matches) setTimeout(() => live() && glide(ms * .8, (k) => t.put(t.len * (1 - k), t.len), null, live), 350); }, live);
+}
+buttons($("asks"), (i) => send(i)); send(0, true);
+
+// ---------- The rack photo, and the same devices sorted by network ----------
+// Outlines are in the photo's own 1600 x 1658 pixels; cut-outs sit exactly over them when on the shelf
+const PIC = [
+  { id: "recorder", at: [181, 418.1], size: [727, 129], tint: "#ffd54a", hole: "183,424 184,421 187,420 903,430 906,433 905,542 902,545 186,537 183,534", wide: [2060, 470], tall: [437, 2150] },
+  { id: "spark", at: [980.3, 410.4], size: [434, 136], tint: "#7fb2ff", hole: "982,416 992,414 1402,413 1411,412 1412,414 1412,537 1409,539 1404,542 992,544 983,543", wide: [1840, 1413], tall: [150, 3003] },
+  { id: "nas", at: [855.8, 795.2], size: [568, 507], tint: "#7fb2ff", hole: "858,804 861,800 865,798 1270,797 1407,847 1416,854 1421,866 1422,886 1422,1155 1420,1279 1418,1291 1413,1297 1346,1300 884,1300 877,1298 873,1287 867,1248 863,1059 862,863 859,850", wide: [2480, 1042], tall: [850, 2632] },
+];
+const narrow = matchMedia("(max-width: 820px)"), swap = $("swap");
+let onShelf = false;
+function sortRack() {
+  const n = narrow.matches, key = n ? "tall" : "wide", big = n ? 190 : 170, small = n ? 74 : 50;
+  const rooms = n ? [[0, 1720, 1600, 620], [0, 2400, 1600, 800]] : [[1660, 0, 1500, 660], [1660, 720, 1500, 938]], [t, p] = rooms, floor = n ? 100 : 92;
+  const room = ([x, y, w, d], c, dark, name, ink) => `<rect x="${x}" y="${y}" width="${w}" height="${d}" fill="${c}"/><rect x="${x}" y="${y + d - floor}" width="${w}" height="${floor}" fill="${dark}"/><text class="floor" x="${x + 60}" y="${y + big * 1.02}" font-size="${big}" fill="${ink}">${name}</text>`;
+  const tag = (s, q, ink) => `<text class="tag" x="${q[key][0] + q.size[0] / 2}" y="${q[key][1] - small * .55}" text-anchor="middle" font-weight="700" font-size="${small}" fill="${ink}">${s}</text>`;
+  $("sorted").innerHTML = `<svg class="${onShelf ? "shelf" : ""}" viewBox="${n ? "0 0 1600 3200" : "0 0 3160 1658"}" role="img" aria-label="A photo of my network rack beside two coloured rooms. The camera recorder, from the top shelf, is in the yellow room called Things. The DGX Spark beside it and the NAS below are in the blue room called Private. Coloured outlines in the photo mark where each one came from.">
+    <clipPath id="round"><rect width="1600" height="1658" rx="34"/>${rooms.map(([x, y, w, d]) => `<rect x="${x}" y="${y}" width="${w}" height="${d}" rx="34"/>`).join("")}</clipPath><g clip-path="url(#round)">
+    <image href="image/rack.webp" width="1600" height="1658"/>${PIC.map((q) => `<polygon points="${q.hole}" fill="${q.tint}"/>`).join("")}
+    <clipPath id="clip"><polygon points="893,1254 932,1252 934,1306 891,1306"/></clipPath><image href="image/rack.webp" width="1600" height="1658" clip-path="url(#clip)"/>
+    ${room(t, "#ffd54a", "#e0b52c", "Things", "#7a5600")}${room(p, "#7fb2ff", "#5f94e6", "Private", "#0f3a86")}</g>
+    <g>${PIC.map((q) => `<ellipse class="tag" cx="${q[key][0] + q.size[0] / 2 + 10}" cy="${q[key][1] + q.size[1] - 3}" rx="${q.size[0] * .53}" ry="15" fill="rgba(10,20,40,.32)"/>`).join("")}</g>
+    ${tag("Camera recorder", PIC[0], "#4d3700")}${tag("DGX Spark", PIC[1], "#0b2a63")}${tag("NAS", PIC[2], "#0b2a63")}
+    <g>${PIC.map((q) => `<image class="cut" href="image/${q.id}.webp" width="${q.size[0]}" height="${q.size[1]}" data-id="${q.id}"/>`).join("")}</g></svg>`;
+  place();
+}
+function place() { const key = narrow.matches ? "tall" : "wide"; $("sorted").firstElementChild.classList.toggle("shelf", onShelf); document.querySelectorAll("#sorted .cut").forEach((e) => { const q = PIC.find((x) => x.id === e.dataset.id), [x, y] = onShelf ? q.at : q[key]; e.style.transform = `translate(${x}px, ${y}px)`; }); press(swap, onShelf ? 0 : 1); }
+swap.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { onShelf = b === swap.children[0]; place(); } });
+sortRack(); narrow.addEventListener("change", sortRack);
+// The first time it's seen, start on the shelf and let the devices walk to their rooms
+if (!still.matches && "IntersectionObserver" in window) { onShelf = true; sortRack(); const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); setTimeout(() => { onShelf = false; place(); }, 700); } }, { threshold: .35 }); io.observe($("sorted")); }
+
+// ---------- The router, pulled apart ----------
+const r = kit(46, 214, 566), UP = 3.05, D = 3.6, T = .16, LAWN = "rgba(23,33,15,.4)";
+const NET = { guest: { x: 0, c: "#ff9c86", ink: "#8c2a17", say: ["guest", "br-guest", "10.0.10.x", "Guest"] }, things: { x: 3.3, c: "#ffd54a", ink: "#7a5600", say: ["things", "br-things", "10.0.20.x", "Things"] }, priv: { x: 6.6, c: "#7fb2ff", ink: "#0f3a86", say: ["private", "br-lan", "10.0.30.x", "Private"] } };
+const POST = { gphone: .35, cam: 3.65, rec: 6.05, lap: 6.95 };
+const socket = (n, x, z) => r.box(x, 2.2, z, .56, .42, .3, "#3c434b") + r.face(x + .12, 2.62, z + .06, .32, .16, "#0c0e10") + r.lie(n, x + .16, 2.56, 20, "#fff", z + .3);
+const wifi = (x, z) => { const [a, b] = r.P(x, 2.1, z); return `<g transform="matrix(.866 .5 -.866 .5 ${a} ${b})" fill="none" stroke="rgba(23,33,15,.75)" stroke-width="5" stroke-linecap="round"><path d="M-11 -9A16 16 0 0 1 11 -9M-20 -19A29 29 0 0 1 20 -19"/><circle r="2" cy="1"/></g>`; };
+function layer(L) {
+  const z = L * UP, top = z + T; let s = "";
+  if (L < 4) for (const k in NET) { const n = NET[k]; s += r.box(n.x, 0, z, 3, D, T, n.c) + r.lie(n.say[L - 1], n.x + .75, D - .26, 26, n.ink, top); if (L === 1) s += wifi(n.x + .65, top) + (k === "things" ? socket(3, n.x + 1.5, top) : k === "priv" ? socket(1, n.x + 1.35, top) + socket(2, n.x + 2.1, top) : ""); }
+  else {
+    s += r.box(0, -2.5, z, 9.6, 2.2, T, "#6d7379") + [.5, 2.1, 8.5].map((x) => r.flat(x, -1.5, .8, .09, "#e9ecef", top)).join("") + r.lie("Internet", 4.35, -1.2, 42, "#fff", top) + r.box(0, -.3, z, 9.6, D + .3, T, "#fffdf6");
+    for (const k in NET) { const n = NET[k]; s += r.flat(n.x, 1.35, 3, D - 1.35, n.c, top) + r.lie("Guest|Things|Private".split("|")[n.x / 3.3], n.x + .75, D - .26, 32, n.ink, top); }
+    const arrow = (x0, y0, x1, y1) => { const dx = Math.sign(x1 - x0) * .4, dy = Math.sign(y1 - y0) * .4, p = r.P(x0, y0, top), q = r.P(x1 - dx, y1 - dy, top), v = dx ? [[x1, y1], [x1 - dx, y1 - .26], [x1 - dx, y1 + .26]] : [[x1, y1], [x1 - .26, y1 - dy], [x1 + .26, y1 - dy]]; return `<path d="M${p}L${q}" stroke="#17210f" stroke-width="6"/>` + r.poly(v.map((e) => [...e, top]), "#17210f"); };
+    for (const k in NET) s += arrow(NET[k].x + 2.5, 1.2, NET[k].x + 2.5, -.85);
+    s += arrow(7.25, 1.68, 5.65, 1.68) + r.router(.4, .15, top);
+  }
+  const [a, b] = r.P(0, D, z + T / 2);
+  return s + `<g transform="translate(${(a - 34).toFixed(1)} ${b.toFixed(1)})"><circle r="21" fill="#17210f"/><text y="8.500" text-anchor="middle" font-size="25" font-weight="800" fill="#fff">${L}</text></g>`;
+}
+const outline = (L) => { const z = L * UP; return (L < 4 ? Object.values(NET).map((n) => [n.x, 0, 3]) : [[0, -2.5, 9.6]]).map(([x, y, w]) => r.poly([[x, y, z], [x + w, y, z], [x + w, D, z], [x, D, z]], "none", `stroke="${LAWN}" stroke-width="2.500" stroke-dasharray="3 8" stroke-linecap="round"`)).join(""); };
+const ground = () => r.laptop(.3, 2.6, 0, "#bfe6ff", 1) + r.camera(3.6, 2.45) + r.recorder(5, 2.6, 0, 1) + r.laptop(6.85, 2.6, 0, "#dff3ff", 1) + r.nas(8.5, 2)
+  + [["Visitor", .3], ["Camera", 3.6], ["Recorder", 5.75], ["Laptop", 7], ["NAS", 8.9]].map(([t, x]) => r.label(t, x, D + .55, 0).replace('class="dev"', 'class="dev" style="font-size:23px;text-anchor:end"')).join("");
+const stack = (n, crop) => `<svg viewBox="${crop ? `-34 ${n < 4 ? 540 - n * 118 : -20} 750 ${n < 4 ? 350 + n * 118 : 910}` : "8 -20 716 930"}" role="img" aria-label="The router drawn as stacked layers above the devices. The lower three are each cut into coral, yellow and blue strips for the Guest, Things and Private networks. The top one, the firewall, is a single hallway with four arrows: each network to the internet, and Private to Things.">${[1, 2, 3, 4].map((L) => `<g class="ghost${L <= n ? " off" : ""}" data-l="${L}">${outline(L)}</g>`).join("")}${ground()}${[1, 2, 3, 4].map((L) => `<g class="lay${L > n ? " up" : ""}" data-l="${L}">${layer(L)}</g>`).join("")}<g class="way"></g></svg>`;
+// A lift runs up the front of the stack, so the route is never hidden behind a layer
+const lift = (d, L) => [[POST[d], D - .15, 0], [POST[d], D, 0], [POST[d], D, L * UP + T]], TOP = 4 * UP + T;
+const climb = ([a, b, , ok]) => {
+  const A = ROOM[a], B = ROOM[b], y = 2.55;
+  if (A === B) return [...lift(a, 2), ...lift(b, 2).reverse()];
+  if (A === "net") return [[NET[B].x + 1.5, -1.35, TOP], [NET[B].x + 1.5, .55, TOP]];
+  const up = [...lift(a, 4), [POST[a], y, TOP]];
+  if (B === "net") return [...up, [POST[a], -1.4, TOP]];
+  return ok ? [...up, [POST[b], y, TOP], ...lift(b, 4).reverse()] : [...up, [NET[A].x + 3.15, y, TOP]]; };
+// How far along the camera's trip to the NAS each step has got: the length of the route up to that layer
+const reach = (line, n) => { let s = 0; for (let i = 1; i < line.length; i++) { const seg = Math.hypot(line[i][0] - line[i - 1][0], line[i][1] - line[i - 1][1]); if (i === 2) { s += seg * n / 4; break; } s += seg; } return s; };
+
+const steps = [...$("steps").children], stick = $("stick");
+stick.innerHTML = stack(0);
+const big = stick.firstElementChild, way = big.querySelector(".way");
+let at = -1, pickd = 2, go = 0, seen = 0, t2 = null, was = "";
+function show(n, instant) { // n: 0 to 5, the step in view
+  const me = ++go, live = () => me === go, L = Math.min(4, n + 1);
+  big.querySelectorAll(".lay").forEach((e) => e.classList.toggle("up", +e.dataset.l > L)); big.querySelectorAll(".ghost").forEach((e) => e.classList.toggle("off", +e.dataset.l <= L));
+  const ask = ASK[n < 4 ? 0 : n === 4 ? 1 : pickd], line = climb(ask).map((p) => r.P(...p)), id = ask[2];
+  if (was !== id) { t2 = trail(way, line, HUE[ROOM[ask[0]]], 17); seen = 0; was = id; } else if (n >= 4) seen = 0;
+  t2.stop(false); const from = seen, to = n < 3 ? reach(line, n + 1) : t2.len;
+  glide(instant ? 0 : 350 + Math.abs(to - from) * 1.5, (k) => { seen = from + (to - from) * k; t2.put(seen); }, () => { if (n >= 3 && !ask[3]) t2.stop(true); if (ask[3] && ROOM[ask[0]] !== ROOM[ask[1]] && !still.matches && !instant) setTimeout(() => live() && glide(1100, (k) => t2.put(t2.len * (1 - k), t2.len), null, live), 400); }, live);
+  at = n;
+}
+// On small screens the figure can't stay beside the text, so each step carries its own
+function mini(li, n) {
+  const el = li.querySelector(".mini"), ask = ASK[n < 4 ? 0 : n === 4 ? 1 : pickd], line = climb(ask).map((p) => r.P(...p)); el.innerHTML = stack(Math.min(4, n + 1), true); el.querySelectorAll(".ghost").forEach((g) => g.remove());
+  const t = trail(el.querySelector(".way"), line, HUE[ROOM[ask[0]]], 20); t.put(n < 3 ? reach(line, n + 1) : t.len); t.stop(n >= 3 && !ask[3]); }
+const minis = () => { if (small.matches) steps.forEach(mini); else steps.forEach((li) => li.querySelector(".mini").innerHTML = ""); };
+minis(); small.addEventListener("change", minis);
+const choose = (i, quiet) => { pickd = i; const a = ASK[i]; press($("asks2"), i); speak($("verdict"), "", a[3], a[6], a[7]); if (quiet) return; if (small.matches) mini(steps[5], 5); else { was = ""; show(5); } };
+buttons($("asks2"), (i) => choose(i)); choose(2, true); show(0, true);
+const follow = () => { if (small.matches) return; const mid = innerHeight * .55; let n = 0; steps.forEach((s, i) => { if (s.getBoundingClientRect().top < mid) n = i; }); if (n !== at) show(n); };
+addEventListener("scroll", follow, { passive: true }); addEventListener("resize", follow); follow();
+
+// ---------- What the walls don't stop ----------
+const c = kit(62, 190, 78), dash = (pts, hue) => { const d = "M" + pts.map((p) => c.P(...p)).join("L"); return `<path d="${d}" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${hue}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`; };
+const plot = (s, fill, alt) => `<svg viewBox="0 0 400 300" role="img" aria-label="${alt}">${c.shadow(0, 0, 3.4, 3.4, .5)}${c.flat(0, 0, 3.4, 3.4, fill)}${c.box(-.14, -.14, 0, .14, 3.54, .5, W)}${c.box(0, -.14, 0, 3.4, .14, .5, W)}${s}</svg>`;
+const spot = (p, svg) => { const [a, b] = c.P(...p); return `<g transform="translate(${a} ${b})">${svg}</g>`; };
+$("lim1").innerHTML = plot(c.nas(.35, .5) + c.laptop(2.05, .8, 0, "#ff8a80", 1) + dash([[2.5, 1.65], [2.5, 2.4], [.95, 2.4], [.95, 1.75]], "#d3171e") + spot([2.5, 1.65], letter(15, "#d3171e")), "#7fb2ff", "The private room. An infected laptop sends something straight across the floor to the NAS.");
+$("lim2").innerHTML = plot(c.camera(.9, 1.2) + `<path d="M196 92C236 60 262 66 282 82" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round"/><path d="M196 92C236 60 262 66 282 82" fill="none" stroke="#f0b400" stroke-width="7" stroke-linecap="round"/><g transform="translate(318 78)"><path d="M-38 24a22 22 0 0 1 2-44a30 30 0 0 1 56-6a24 24 0 0 1 12 50z" fill="#dfeaf6" stroke="#17210f" stroke-width="4" stroke-linejoin="round"/><path d="M-22 4q20-20 40 0q-20 20-40 0z" fill="#17210f"/><circle cx="-2" cy="4" r="6" fill="#fff"/></g>`, "#ffd54a", "The Things room. The camera sends its picture over the wall to a cloud with an eye in it.");
+$("lim3").innerHTML = plot(c.router(1.05, 1.3) + (() => { const [a, b] = c.P(1.7, 2.55, 0); return `<g transform="matrix(.866 .5 -.866 .5 ${a - 6} ${b - 6})"><rect x="-58" y="-20" width="116" height="52" rx="4" fill="#fff" stroke="#17210f" stroke-width="3"/><path d="M-46 -6h60M-46 8h44" stroke="#17210f" stroke-width="5" stroke-linecap="round"/><path d="M-46 22h78" stroke="#d3171e" stroke-width="6" stroke-linecap="round"/></g>`; })(), "#f0ead8", "The hallway. The router stands over its list, and someone has added a line in red.");
+
+// ---------- Which doors should open ----------
+const mark = (ok) => ok ? '<svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#17210f"/><path d="M9.500 17.500l5.200 5.200L25 12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>' : `<svg viewBox="0 0 34 34" aria-hidden="true"><g transform="translate(17 17)"><circle r="17" fill="#d3171e"/><path d="M-6-6L6 6M6-6L-6 6" stroke="#fff" stroke-width="4.500" stroke-linecap="round"/></g></svg>`;
+$("doors").innerHTML = [["guest", "From Guest", [[1, "Any website opens"], [0, "The NAS doesn't"], [0, "The camera doesn't"], [0, "The router's settings page doesn't"]]], ["things", "From Things", [[1, "Any website opens"], [0, "The NAS doesn't"], [0, "The router's settings page doesn't"]]], ["priv", "From Private", [[1, "Any website opens"], [1, "The camera opens"], [1, "The NAS opens"], [1, "The router's settings page opens"]]]]
+  .map(([k, t, l]) => `<div style="background:var(--${k})"><h3>${t}</h3><ul>${l.map(([ok, s]) => `<li>${mark(ok)}${s}</li>`).join("")}</ul></div>`).join("");
+}
+</script>
+</body>
+</html>
