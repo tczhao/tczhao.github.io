@@ -107,6 +107,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .after { max-width: 66ch; margin-top: 48px; }
 
 .qlora { background: var(--night); color: #e8ede6; } .fixes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 64px; margin-top: 64px; } .fixes > div { padding-top: 18px; border-top: 2px solid var(--wattle); } .fixes h4 { margin: 0 0 8px; font: 700 30px/1.05 var(--big); font-stretch: 78%; }
+.fixes.skipped { margin-top: 36px; } @media (min-width: 901px) { .fixes.skipped { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px 48px; } }
 .curve { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 34px 64px; margin-top: 108px; align-items: center; } .curve .mid, .served .mid { margin-bottom: 22px; } .qlora svg { display: block; width: 100%; height: 320px; overflow: visible; } .qlora svg text { font: 600 16px var(--face); fill: #b9d0c4; }
 .doubt { margin-top: 108px; } .wide { max-width: 72ch; margin-top: 22px; }
 .hists { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 44px; margin-top: 46px; } .hists h4 { margin: 0 0 16px; font: 700 28px/1.05 var(--big); font-stretch: 78%; } .hists p { margin: 0; font-size: 16px; font-weight: 600; } .hists p + div { margin-bottom: 20px; }
@@ -273,6 +274,12 @@ footer { background: var(--deep); color: #b9d0c4; padding-block: 20px 60px; font
       <tr><td>Today, untrained</td><td>0.994</td><td>0.951</td><td>0</td><td>–</td><td>–</td></tr>
       <tr><td>Trained, on the copy it learned on</td><td>0.996</td><td>0.966</td><td>2</td><td>12</td><td>7</td></tr>
       <tr><td>Trained, as the chat would run it</td><td>0.996</td><td>0.959</td><td>0</td><td>10</td><td>7</td></tr></tbody></table></div></div>
+  <h3 class="mid doubt">What I didn't try</h3>
+  <div class="fixes skipped">
+    <div><h4>DPO</h4><p>It teaches a model which of two replies people prefer, which is good for tone. My check has one right answer, so I could just show it that answer.</p></div>
+    <div><h4>GRPO</h4><p>It lets a model try many times and rewards the good attempts. That suits models that reason before they answer. Mine writes one word, to stay fast.</p></div>
+    <div><h4>One more QLoRA test</h4><p>I'd planned to hold back one writer's messages, as I did with the small models. But the trained Glimmer had already missed my bar, and that test couldn't have changed that.</p></div>
+  </div>
   <div class="verdict"><p><b>So HomeRoo still runs on three questions.</b></p>
     <p>If I tried again, I'd start with a few hundred real messages, labelled by a person, because HomeRoo's weakest scores are all on messages people wrote. I'd also train on the same compressed copy that the chat runs. The code is on GitHub: <a href="https://github.com/tczhao/homeroo/blob/main/train/train.py">the small models</a>, <a href="https://github.com/tczhao/homeroo/blob/main/train/qlora.py">QLoRA</a>, <a href="https://github.com/tczhao/homeroo/blob/main/train/compare.py">the comparison</a> and <a href="https://github.com/tczhao/homeroo/tree/main/docs/results">every result</a>.</p></div>
 </div></section>
