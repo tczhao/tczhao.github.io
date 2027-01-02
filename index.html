@@ -198,6 +198,47 @@
   .row--codereview:is(:hover,:focus-visible) .w-gain { opacity: 1; }
   .row--codereview:is(:hover,:focus-visible) .w-lost { opacity: 0; }
 
+  /* Chatbot article: a for-sale sign at golden hour. Hovering sends the
+     kangaroo over the fence and slaps a sticker on the sign. */
+  .row--patch {
+    --ac: #ffc629;
+    color: #f4f7e8;
+    background: linear-gradient(180deg, #14352b 0%, #07150f 100%);
+  }
+  .row--patch .desc { color: #a9c0b2; }
+  .row--patch .row-title {
+    font-family: 'Archivo', system-ui, sans-serif;
+    font-weight: 650;
+    font-stretch: 112%;
+  }
+  .paddock {
+    display: block;
+    overflow: hidden;
+    border-radius: 4px;
+    background: #ffc629;
+    box-shadow: 0 16px 34px -18px rgba(0,0,0,0.85);
+  }
+  .p-roo { transition: transform 0.75s cubic-bezier(0.4, 0, 0.5, 1); }
+  .p-hop { opacity: 0; }
+  .p-arc { transition: transform 0.375s ease-out; }
+  .p-no {
+    opacity: 0;
+    transform: translate(212px, 62px) rotate(-16deg) scale(1.8);
+    transition: opacity 0.12s, transform 0.2s;
+  }
+  .row--patch:is(:hover,:focus-visible) .p-roo { transform: translateX(110px); }
+  .row--patch:is(:hover,:focus-visible) .p-arc { animation: p-jump 0.75s both; }
+  .row--patch:is(:hover,:focus-visible) .p-sit { animation: p-away 0.75s both; }
+  .row--patch:is(:hover,:focus-visible) .p-hop { animation: p-leap 0.75s both; }
+  .row--patch:is(:hover,:focus-visible) .p-no {
+    opacity: 1;
+    transform: translate(212px, 62px) rotate(-7deg) scale(1);
+    transition: opacity 0.1s 0.7s, transform 0.25s cubic-bezier(0.2, 1.5, 0.5, 1) 0.7s;
+  }
+  @keyframes p-jump { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-62px); animation-timing-function: ease-in; } }
+  @keyframes p-away { 0%, 1%, 99%, 100% { opacity: 1; } 2%, 98% { opacity: 0; } }
+  @keyframes p-leap { 0%, 1%, 99%, 100% { opacity: 0; } 2%, 98% { opacity: 1; } }
+
   /* Home network article: the camera's message leaves the yellow room.
      Hovering sends it to the router, which turns it away. */
   .row--doorman {
@@ -577,7 +618,38 @@
 </header>
 
 <main>
-  <a class="row row--codereview" href="article/commercial-vs-open-source-llm-code-review-benchmark/" style="--i:0">
+  <a class="row row--patch" href="article/real-estate-ai-chatbot-guardrails/" style="--i:0">
+    <span class="copy">
+      <span class="eyebrow">article &middot; ai guardrails &middot; lora and qlora</span>
+      <span class="row-title">A real estate AI chatbot that knows when to say no</span>
+      <span class="desc">The AI Assistant on realestate.com.au is fast, and it politely refuses anything that isn&rsquo;t property. I built my own to see what that takes, then tried to beat it with 86 training runs and QLoRA.</span>
+      <span class="enter">Enter <span class="arrow">&rarr;</span></span>
+    </span>
+    <span class="scene">
+      <svg class="paddock" viewBox="0 0 308 211" aria-hidden="true">
+        <path fill="#f8b41c" d="M0 118 C60 98 120 104 180 116 C230 126 270 112 308 102 V211 H0 Z"/>
+        <path fill="#ec9f0c" d="M0 150 C80 132 190 148 308 134 V211 H0 Z"/>
+        <path fill="#fff" d="M196 30 h7 v148 h-7 z M269 30 h7 v148 h-7 z"/>
+        <path fill="#0f4a3c" d="M208 22 h56 v14 h-56 z"/>
+        <rect x="186" y="36" width="100" height="88" rx="3" fill="#fff"/>
+        <rect x="192" y="42" width="88" height="76" fill="#eef4f1"/>
+        <g fill="#cfe0d5"><rect x="197" y="62" width="58" height="13" rx="6"/><rect x="197" y="96" width="66" height="13" rx="6"/></g>
+        <g fill="#0f4a3c"><rect x="226" y="46" width="49" height="12" rx="6"/><rect x="213" y="79" width="62" height="13" rx="6"/></g>
+        <g fill="#0b2f27">
+          <path d="M0 176 C90 168 200 176 308 170 V211 H0 Z"/>
+          <g transform="translate(24 178) scale(.62)"><path d="M-4 0C-3-34-8-52-14-74L-9-76C-5-62-2-54 0-46C2-62 8-76 18-92L23-89C12-68 6-44 6 0Z"/><path d="M-40-84C-46-100-32-112-20-108C-16-124 6-126 10-112C24-120 44-108 38-92C50-86 44-70 30-74C20-64 4-68 0-76C-10-66-30-66-40-84Z"/></g>
+          <path d="M112 140 h5 v38 h-5 z M138 140 h5 v38 h-5 z M104 147 h48 v4 h-48 z M104 159 h48 v4 h-48 z"/>
+          <g class="p-roo"><g class="p-arc">
+            <g class="p-sit" transform="translate(44 119) scale(.52)"><path d="M36 82C30 96 20 106 4 110C0 111 0 116 4 116C24 116 40 106 52 92Z"/><path d="M30 84C28 62 44 52 54 42C60 36 63 28 66 20L79 26C79 40 76 52 70 64C66 76 60 90 48 96C38 99 31 94 30 84Z"/><path d="M63 24C62 16 67 11 73 10C81 9 88 14 95 19C98 21 98 25 94 26C87 28 81 30 74 31C68 32 64 30 63 24Z"/><path d="M66 14C61 8 59 2 61-4C67-1 71 5 72 12Z"/><path d="M72 12C70 6 71 0 74-5C79 0 80 6 78 12Z"/><path d="M32 78C38 66 56 66 60 78C63 88 58 96 50 104L48 110L80 110C84 110 84 116 80 116L42 116C37 116 35 112 37 108L40 100C32 96 29 86 32 78Z"/><path d="M70 46C76 50 79 56 79 62L83 67C84 69 82 71 80 70L74 66C73 65 72 64 72 62L66 54Z"/></g>
+            <g class="p-hop" transform="translate(42 119) scale(.52)"><path d="M37 60C24 62 12 71 1 88C-1 92 3 94 6 91C17 80 27 76 42 77Z"/><path d="M33 66C33 50 46 42 60 37C70 33 77 27 82 20L94 27C90 41 83 52 72 62C63 71 52 80 42 79C36 78 33 73 33 66Z"/><path d="M79 25C78 17 83 12 89 11C97 10 104 15 111 20C114 22 114 26 110 27C103 29 97 31 90 32C84 33 80 31 79 25Z"/><path d="M82 15C77 9 75 3 77-3C83 0 87 6 88 13Z"/><path d="M88 13C86 7 87 1 90-4C95 1 96 7 94 13Z"/><path d="M36 60C42 52 58 54 62 64C64 71 60 77 54 81L72 93L90 95C94 96 94 101 90 101L68 100C66 100 64 99 62 98L42 86C34 81 31 68 36 60Z"/><path d="M76 46C81 49 86 54 89 60L95 62C97 63 96 66 94 66L87 65C85 65 84 64 83 62L72 54Z"/></g>
+          </g></g>
+        </g>
+        <g class="p-no"><rect x="-44" y="-15" width="88" height="31" rx="3" fill="#d8361f"/><text y="6" text-anchor="middle" fill="#fff" font-family="Archivo, sans-serif" font-size="15" font-weight="650" style="font-stretch:112%">Sorry, no</text></g>
+      </svg>
+    </span>
+  </a>
+
+  <a class="row row--codereview" href="article/commercial-vs-open-source-llm-code-review-benchmark/" style="--i:1">
     <span class="copy">
       <span class="eyebrow">article &middot; ai code review &middot; 219 pull requests</span>
       <span class="row-title">Commercial vs Open Source LLM Code Review Benchmark</span>
@@ -602,7 +674,7 @@
     </span>
   </a>
 
-  <a class="row row--doorman" href="article/a-doorman-for-the-wifi/" style="--i:1">
+  <a class="row row--doorman" href="article/a-doorman-for-the-wifi/" style="--i:2">
     <span class="copy">
       <span class="eyebrow">article &middot; home network &middot; openwrt</span>
       <span class="row-title">A doorman for the Wi-Fi</span>
@@ -628,7 +700,7 @@
     </span>
   </a>
 
-  <a class="row row--undressed" href="article/five-laptops-undressed/" style="--i:2">
+  <a class="row row--undressed" href="article/five-laptops-undressed/" style="--i:3">
     <span class="copy">
       <span class="eyebrow">article &middot; five laptops &middot; 2013 to 2026</span>
       <span class="row-title">Undressed</span>
@@ -647,7 +719,7 @@
     </span>
   </a>
 
-  <a class="row row--hour" href="article/an-hour-on-paper/" style="--i:3">
+  <a class="row row--hour" href="article/an-hour-on-paper/" style="--i:4">
     <span class="copy">
       <span class="eyebrow">article &middot; home garage &middot; from my maintenance log</span>
       <span class="row-title">An hour, on paper</span>
@@ -717,7 +789,7 @@
     </span>
   </a>
 
-  <a class="row row--lumixlut" href="article/lumix-s9-capture-one-lut/" style="--i:4">
+  <a class="row row--lumixlut" href="article/lumix-s9-capture-one-lut/" style="--i:5">
     <span class="copy">
       <span class="eyebrow">article &middot; lumix s9 &middot; capture one in camera</span>
       <span class="row-title">The LUT was perfect. The picture was grey.</span>
@@ -732,7 +804,7 @@
     </span>
   </a>
 
-  <a class="row row--z8icc" href="article/nikon-z8-capture-one-vs-cobalt/" style="--i:5">
+  <a class="row row--z8icc" href="article/nikon-z8-capture-one-vs-cobalt/" style="--i:6">
     <span class="copy">
       <span class="eyebrow">article &middot; nikon z8 &middot; three camera profiles</span>
       <span class="row-title">CaptureOne vs Cobalt: same greys, new greens</span>
@@ -769,7 +841,7 @@
     </span>
   </a>
 
-  <a class="row row--practicum" href="sub/practicum/dist/" style="--i:6">
+  <a class="row row--practicum" href="sub/practicum/dist/" style="--i:7">
     <span class="copy">
       <span class="eyebrow">logbook &middot; management practice &middot; one day at a time</span>
       <span class="row-title">Practicum</span>
