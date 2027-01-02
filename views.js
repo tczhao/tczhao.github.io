@@ -17,7 +17,8 @@
 
   // A page that moved keeps counting under its first path, so its total carries on.
   var moved = {
-    '/article/openwrt-home-network-isolation/': '/article/a-doorman-for-the-wifi/'
+    '/article/openwrt-home-network-isolation/': '/article/a-doorman-for-the-wifi/',
+    '/article/fixing-old-cars-on-a-timer/': '/article/an-hour-on-paper/'
   };
   path = moved[path] || path;
 
