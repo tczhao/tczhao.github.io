@@ -7,12 +7,12 @@
 <link rel="canonical" href="https://tianchuzhao.com/article/a-doorman-for-the-wifi/">
 <meta name="description" content="My most private files used to share one network with my cameras and my visitors' phones, so I set up my router to keep them apart. How it works, and the OpenWrt settings behind it.">
 <meta property="og:type" content="article">
-<meta property="og:title" content="A doorman for the Wi-Fi">
+<meta property="og:title" content="Keeping cameras and guests off my NAS with OpenWrt">
 <meta property="og:description" content="My most private files used to share one network with my cameras and my visitors' phones, so I set up my router to keep them apart.">
 <meta property="og:url" content="https://tianchuzhao.com/article/a-doorman-for-the-wifi/">
 <meta property="og:image" content="https://tianchuzhao.com/article/a-doorman-for-the-wifi/image/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"A doorman for the Wi-Fi","description":"My most private files used to share one network with my cameras and my visitors' phones, so I set up my router to keep them apart.","datePublished":"2026-12-25","author":{"@type":"Person","name":"Tianchu Zhao"},"image":"https://tianchuzhao.com/article/a-doorman-for-the-wifi/image/og.jpg","mainEntityOfPage":"https://tianchuzhao.com/article/a-doorman-for-the-wifi/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Keeping cameras and guests off my NAS with OpenWrt","description":"My most private files used to share one network with my cameras and my visitors' phones, so I set up my router to keep them apart.","datePublished":"2026-12-25","author":{"@type":"Person","name":"Tianchu Zhao"},"image":"https://tianchuzhao.com/article/a-doorman-for-the-wifi/image/og.jpg","mainEntityOfPage":"https://tianchuzhao.com/article/a-doorman-for-the-wifi/"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;600;700;800&display=swap">
@@ -23,7 +23,7 @@
 body { margin: 0; background: var(--lawn); color: var(--ink); font: 400 18px/1.5 var(--face); overflow-x: clip; -webkit-font-smoothing: antialiased; }
 p { margin: 0; text-wrap: pretty; } p + p { margin-top: .8em; }
 h1, h2, h3 { margin: 0; font-weight: 800; letter-spacing: -.03em; line-height: .95; text-wrap: balance; }
-h1 { font-size: clamp(46px, 5vw, 74px); } h2 { font-size: clamp(38px, 4.8vw, 70px); } h3 { font-size: 28px; line-height: 1.05; letter-spacing: -.02em; }
+h1 { font-size: clamp(46px, 3.9vw, 58px); } h2 { font-size: clamp(38px, 4.8vw, 70px); } h3 { font-size: 28px; line-height: 1.05; letter-spacing: -.02em; }
 :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
 .wrap { max-width: 1360px; margin-inline: auto; padding-inline: clamp(18px, 3vw, 44px); }
 .band { padding-block: clamp(56px, 7.5vw, 112px); }
@@ -33,8 +33,8 @@ svg { display: block; width: 100%; height: auto; } svg text { font-family: var(-
 .floor { font-weight: 800; letter-spacing: -.02em; }
 
 .asks { display: grid; gap: 6px; }
-.asks button { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 16px; border: 0; border-radius: 10px; background: rgba(255, 255, 255, .5); color: inherit; font: 600 17px/1.2 var(--face); text-align: left; cursor: pointer; }
-.asks button:hover { background: rgba(255, 255, 255, .85); } .asks button[aria-pressed=true] { background: var(--ink); color: #fff; }
+.asks button { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 16px; border: 0; border-radius: 10px; background: #d2eabf; color: inherit; font: 600 17px/1.2 var(--face); text-align: left; cursor: pointer; }
+.asks button:hover { background: #f2f9ec; } .asks button[aria-pressed=true] { background: var(--ink); color: #fff; }
 .asks i { width: 14px; height: 14px; border-radius: 50%; flex: none; border: 2px solid var(--ink); } .asks [aria-pressed=true] i { border-color: #fff; }
 
 .hero { overflow: clip; padding-bottom: 56px; }
@@ -108,8 +108,8 @@ footer { background: var(--ink); color: #b9c6ad; padding-bottom: 60px; font-size
   <div class="by"><a href="/">Tianchu Zhao</a><span>December 2026</span></div>
   <div class="cols">
     <div class="copy">
-      <h1>A doorman for the Wi-Fi</h1>
-      <p>My most private files are on a NAS at home. It used to share one network with my cameras and my visitors' phones, so I set up my router to keep them apart. Now each has its own room, and the router stands in the hallway and checks whatever tries to cross. Send something and see.</p>
+      <h1>Keeping cameras and guests off my NAS with OpenWrt</h1>
+      <p>My most private files are on a NAS at home. It used to share one network with my cameras and my visitors' phones, so I set up my router to keep them apart. Now each has its own room, and the router stands in the hallway like a doorman and checks whatever tries to cross. Send something and see.</p>
       <div class="asks" id="asks" role="group" aria-label="Send a message through the house"></div>
     </div>
     <div class="scene house" id="scene"></div>
