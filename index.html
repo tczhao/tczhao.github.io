@@ -8,7 +8,7 @@
 <link rel="icon" href="/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,650&family=Spline+Sans+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@650&family=Spline+Sans+Mono:wght@400;500&display=swap">
 <style>
   :root {
     --hall-bg: #0c0b09;
@@ -129,7 +129,10 @@
   }
   .row-title {
     display: block;
+    font-family: 'Archivo', system-ui, sans-serif;
+    font-weight: 650;
     font-size: clamp(34px, 4.2vw, 60px);
+    letter-spacing: -0.02em;
     line-height: 1.04;
     margin-bottom: 14px;
     text-wrap: balance;
@@ -179,11 +182,6 @@
     background: linear-gradient(180deg, #1c1f24 0%, #0a0b0d 100%);
   }
   .row--codereview .desc { color: #b0b4ba; }
-  .row--codereview .row-title {
-    font-family: 'Archivo', system-ui, sans-serif;
-    font-weight: 650;
-    font-stretch: 112%;
-  }
   .bugwall {
     display: block;
     border-radius: 4px;
@@ -206,11 +204,6 @@
     background: linear-gradient(180deg, #14352b 0%, #07150f 100%);
   }
   .row--patch .desc { color: #a9c0b2; }
-  .row--patch .row-title {
-    font-family: 'Archivo', system-ui, sans-serif;
-    font-weight: 650;
-    font-stretch: 112%;
-  }
   .paddock {
     display: block;
     overflow: hidden;
@@ -247,11 +240,6 @@
     background: linear-gradient(180deg, #22301a 0%, #0e140a 100%);
   }
   .row--doorman .desc { color: #b4c2a7; }
-  .row--doorman .row-title {
-    font-family: 'Archivo', system-ui, sans-serif;
-    font-weight: 650;
-    font-stretch: 112%;
-  }
   .house {
     position: relative;
     display: block;
@@ -291,11 +279,6 @@
     background: linear-gradient(180deg, #1e2022 0%, #0c0d0e 100%);
   }
   .row--undressed .desc { color: #b0b6ba; }
-  .row--undressed .row-title {
-    font-family: 'Archivo', system-ui, sans-serif;
-    font-weight: 650;
-    font-stretch: 112%;
-  }
   .garment {
     display: grid;
     place-content: center;
@@ -367,11 +350,6 @@
       linear-gradient(180deg, #211f1b 0%, #0f0e0c 100%);
   }
   .row--hour .desc { color: #b5ad9e; }
-  .row--hour .row-title {
-    font-family: 'Archivo', system-ui, sans-serif;
-    font-weight: 650;
-    font-stretch: 112%;
-  }
   .garage {
     display: block;
     border-radius: 4px;
@@ -419,11 +397,6 @@
     background: linear-gradient(180deg, #1f1f1f 0%, #0b0b0b 100%);
   }
   .row--lumixlut .desc { color: #b3b3b3; }
-  .row--lumixlut .row-title {
-    font-family: 'Archivo', system-ui, sans-serif;
-    font-weight: 650;
-    font-stretch: 112%;
-  }
   .frame {
     position: relative;
     display: block;
@@ -473,11 +446,6 @@
     background: linear-gradient(180deg, #1f1f1f 0%, #0b0b0b 100%);
   }
   .row--z8icc .desc { color: #b3b3b3; }
-  .row--z8icc .row-title {
-    font-family: 'Archivo', system-ui, sans-serif;
-    font-weight: 650;
-    font-stretch: 112%;
-  }
   .checker {
     display: grid;
     grid-template-columns: repeat(6, 1fr);
@@ -644,7 +612,7 @@
             <g class="p-hop" transform="translate(42 119) scale(.52)"><path d="M37 60C24 62 12 71 1 88C-1 92 3 94 6 91C17 80 27 76 42 77Z"/><path d="M33 66C33 50 46 42 60 37C70 33 77 27 82 20L94 27C90 41 83 52 72 62C63 71 52 80 42 79C36 78 33 73 33 66Z"/><path d="M79 25C78 17 83 12 89 11C97 10 104 15 111 20C114 22 114 26 110 27C103 29 97 31 90 32C84 33 80 31 79 25Z"/><path d="M82 15C77 9 75 3 77-3C83 0 87 6 88 13Z"/><path d="M88 13C86 7 87 1 90-4C95 1 96 7 94 13Z"/><path d="M36 60C42 52 58 54 62 64C64 71 60 77 54 81L72 93L90 95C94 96 94 101 90 101L68 100C66 100 64 99 62 98L42 86C34 81 31 68 36 60Z"/><path d="M76 46C81 49 86 54 89 60L95 62C97 63 96 66 94 66L87 65C85 65 84 64 83 62L72 54Z"/></g>
           </g></g>
         </g>
-        <g class="p-no"><rect x="-44" y="-15" width="88" height="31" rx="3" fill="#d8361f"/><text y="6" text-anchor="middle" fill="#fff" font-family="Archivo, sans-serif" font-size="15" font-weight="650" style="font-stretch:112%">Sorry, no</text></g>
+        <g class="p-no"><rect x="-44" y="-15" width="88" height="31" rx="3" fill="#d8361f"/><text y="6" text-anchor="middle" fill="#fff" font-family="Archivo, sans-serif" font-size="15" font-weight="650">Sorry, no</text></g>
       </svg>
     </span>
   </a>
